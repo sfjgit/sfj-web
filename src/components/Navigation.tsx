@@ -327,6 +327,11 @@ const Navigation = () => {
         { path: "/life-at-sfjbs", label: "Life at SFJBS", hasChildren: false },
       ],
     },
+    {
+      path: "/events",
+      label: "Events",
+      hasChildren: false,
+    },
   ];
   const isActiveItem = (item: any) => {
     if (item.hasChildren) {
