@@ -40,7 +40,13 @@
   --grad: linear-gradient(135deg, var(--blue), var(--indigo));
 
   font-family: var(--mhes-font), "Geist", ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
-  font-size: 1.0625rem;
+  /* Every size on this page is in px, not rem, on purpose. sfjbs.com's
+     globals.css scales the root with the viewport
+     (html { font-size: clamp(11px, 0.8333vw, 20px) } above 768px), so a rem
+     here is 11-12px on a laptop instead of the designer's 16px and the whole
+     page rendered at ~75%. px keeps it identical to the reference build at
+     every width. Do not convert these back to rem. */
+  font-size: 17px;
   line-height: 1.6;
   color: var(--text);
   background: var(--white);
@@ -141,7 +147,7 @@
 /* ---- typography ---------------------------------------------------------- */
 .eyebrow,
 .eyebrowLight {
-  font-size: 0.75rem;
+  font-size: 12px;
   font-weight: 600;
   letter-spacing: 0.14em;
   text-transform: uppercase;
@@ -151,7 +157,7 @@
   color: var(--blue-300);
 }
 .display {
-  font-size: clamp(2.5rem, 0.9rem + 6.2vw, 7rem);
+  font-size: clamp(40px, 14.4px + 6.2vw, 112px);
   line-height: 1;
   font-weight: 700;
   letter-spacing: -0.04em;
@@ -159,7 +165,7 @@
   text-wrap: balance;
 }
 .h2 {
-  font-size: clamp(2.25rem, 1.3rem + 3.2vw, 4.25rem);
+  font-size: clamp(36px, 20.8px + 3.2vw, 68px);
   line-height: 1.05;
   font-weight: 700;
   letter-spacing: -0.03em;
@@ -167,7 +173,7 @@
   text-wrap: balance;
 }
 .h2Sm {
-  font-size: clamp(1.75rem, 1.2rem + 1.6vw, 2.5rem);
+  font-size: clamp(28px, 19.2px + 1.6vw, 40px);
   line-height: 1.1;
   font-weight: 700;
   letter-spacing: -0.025em;
@@ -175,7 +181,7 @@
   text-wrap: balance;
 }
 .h2Light {
-  font-size: clamp(2.25rem, 1.2rem + 3.4vw, 4.5rem);
+  font-size: clamp(36px, 19.2px + 3.4vw, 72px);
   line-height: 1.02;
   font-weight: 700;
   letter-spacing: -0.035em;
@@ -185,14 +191,14 @@
 .h2Sub {
   display: block;
   margin-top: 12px;
-  font-size: clamp(1.25rem, 1rem + 1vw, 1.75rem);
+  font-size: clamp(20px, 16px + 1vw, 28px);
   line-height: 1.3;
   font-weight: 600;
   letter-spacing: -0.015em;
   color: var(--blue-300);
 }
 .h3Lg {
-  font-size: clamp(1.5rem, 1.2rem + 1vw, 2rem);
+  font-size: clamp(24px, 19.2px + 1vw, 32px);
   line-height: 1.15;
   font-weight: 700;
   letter-spacing: -0.02em;
@@ -202,17 +208,17 @@
   color: var(--blue);
 }
 .bodyLg {
-  font-size: clamp(1.0625rem, 1rem + 0.3vw, 1.25rem);
+  font-size: clamp(17px, 16px + 0.3vw, 20px);
   line-height: 1.6;
   color: var(--muted);
-  max-width: 44rem;
+  max-width: 704px;
 }
 .footnote {
   margin-top: 40px;
-  font-size: 0.8125rem;
+  font-size: 13px;
   line-height: 1.6;
   color: var(--subtle);
-  max-width: 62rem;
+  max-width: 992px;
 }
 
 /* ---- buttons & links ----------------------------------------------------- */
@@ -222,7 +228,7 @@
   align-items: stretch;
   gap: 4px;
   min-height: 48px;
-  font-size: 0.9375rem;
+  font-size: 15px;
   font-weight: 600;
   line-height: 1.2;
   white-space: nowrap;
@@ -272,7 +278,7 @@
   padding: 0 26px;
   border-radius: 10px;
   border: 0;
-  font-size: 1rem;
+  font-size: 16px;
   font-weight: 600;
   color: var(--white);
   background: linear-gradient(90deg, var(--blue), var(--indigo));
@@ -318,7 +324,7 @@
   height: var(--topbar-h);
   background: var(--navy-deep);
   color: var(--white);
-  font-size: 0.8125rem;
+  font-size: 13px;
 }
 .topbarInner {
   max-width: calc(1280px + var(--gutter) * 2);
@@ -407,7 +413,7 @@
   padding: 8px 14px;
   border-radius: 8px;
   background: #f3f5f9;
-  font-size: 0.8125rem;
+  font-size: 13px;
   font-weight: 600;
   color: var(--ink);
   transition: background 0.2s, color 0.2s;
@@ -432,7 +438,7 @@
 .loginBtn {
   display: none;
   padding: 8px 12px;
-  font-size: 0.875rem;
+  font-size: 14px;
   font-weight: 600;
   color: var(--ink);
   border-radius: 8px;
@@ -538,7 +544,7 @@
 }
 .heroInner {
   /* headline size, shared with the tagline offset that lines the columns up */
-  --hero-h1: clamp(2.75rem, 1.1rem + 4.6vw, 6rem);
+  --hero-h1: clamp(44px, 17.6px + 4.6vw, 96px);
   position: relative;
   z-index: 1;
   flex: 1;
@@ -621,20 +627,20 @@
 }
 .ticketTitle {
   white-space: nowrap;
-  font-size: 1.375rem;
+  font-size: 22px;
   font-weight: 600;
   letter-spacing: -0.02em;
   text-transform: uppercase;
   color: var(--navy);
 }
 .ticketMeta {
-  font-size: 0.75rem;
+  font-size: 12px;
   font-weight: 600;
   letter-spacing: -0.01em;
   color: var(--muted); /* #4a5565 on white: 7.5:1 (was 50% ink, 3.4:1) */
 }
 .ticketLabel {
-  font-size: 0.875rem;
+  font-size: 14px;
   font-weight: 400;
   text-transform: uppercase;
 }
@@ -678,8 +684,8 @@
   height: auto;
 }
 .heroTagline {
-  max-width: 36rem;
-  font-size: clamp(1rem, 0.95rem + 0.3vw, 1.125rem);
+  max-width: 576px;
+  font-size: clamp(16px, 15.2px + 0.3vw, 18px);
   line-height: 1.55;
   color: var(--muted);
 }
@@ -959,7 +965,7 @@
     min-height: 56px;
   }
   .ticketTitle {
-    font-size: 1.125rem;
+    font-size: 18px;
   }
 }
 
@@ -1024,7 +1030,7 @@
   align-items: center;
   gap: 28px;
   padding-right: 28px;
-  font-size: 0.9375rem;
+  font-size: 15px;
   font-weight: 600;
   white-space: nowrap;
 }
@@ -1048,7 +1054,7 @@
 }
 .countdownLabel,
 .countdownStatic {
-  font-size: 0.75rem;
+  font-size: 12px;
   font-weight: 600;
   letter-spacing: 0.14em;
   text-transform: uppercase;
@@ -1063,7 +1069,7 @@
   gap: 2px;
 }
 .countdownValue {
-  font-size: clamp(1.75rem, 1.4rem + 1vw, 2.25rem);
+  font-size: clamp(28px, 22.4px + 1vw, 36px);
   font-weight: 600;
   line-height: 1;
   letter-spacing: -0.02em;
@@ -1071,14 +1077,14 @@
   color: var(--navy);
 }
 .countdownUnit {
-  font-size: 0.75rem;
+  font-size: 12px;
   color: var(--subtle);
 }
 .countdownDone {
   display: inline-flex;
   align-items: center;
   gap: 10px;
-  font-size: 1.125rem;
+  font-size: 18px;
   font-weight: 600;
   color: var(--navy);
 }
@@ -1157,23 +1163,23 @@
    is a block, and the size is capped so the longer line always fits its
    column ("Your campus's partner" is 10.3em wide in Geist). */
 .whoTitle {
-  font-size: min(clamp(2.25rem, 1.3rem + 3.2vw, 4.25rem), 8.6vw);
+  font-size: min(clamp(36px, 20.8px + 3.2vw, 68px), 8.6vw);
 }
 .whoLine {
   display: block;
   white-space: nowrap;
 }
 .floatSub {
-  font-size: clamp(1.25rem, 1rem + 0.9vw, 1.625rem);
+  font-size: clamp(20px, 16px + 0.9vw, 26px);
   line-height: 1.3;
   font-weight: 600;
   letter-spacing: -0.015em;
   color: var(--navy);
 }
 .floatBody {
-  font-size: 1.125rem;
+  font-size: 18px;
   color: var(--muted);
-  max-width: 34rem;
+  max-width: 544px;
 }
 /* Phones: the 4:3 photo cards are too small for their text two-across, so
    they sit in one swipeable row (the next card peeks in at the edge). */
@@ -1225,20 +1231,20 @@
   transition: scale 0.3s var(--ease), box-shadow 0.3s var(--ease);
 }
 .floatKicker {
-  font-size: 0.6875rem;
+  font-size: 11px;
   font-weight: 600;
   letter-spacing: 0.14em;
   text-transform: uppercase;
   opacity: 0.75;
 }
 .floatBig {
-  font-size: clamp(1.5rem, 1.2rem + 1vw, 2.125rem);
+  font-size: clamp(24px, 19.2px + 1vw, 34px);
   line-height: 1.05;
   font-weight: 700;
   letter-spacing: -0.03em;
 }
 .floatTitle {
-  font-size: 1rem;
+  font-size: 16px;
   line-height: 1.35;
   font-weight: 600;
 }
@@ -1351,27 +1357,27 @@
   padding: clamp(28px, 4.5vw, 64px);
 }
 .stackStep {
-  font-size: clamp(1.375rem, 1rem + 1.4vw, 2.25rem);
+  font-size: clamp(22px, 16px + 1.4vw, 36px);
   font-weight: 700;
   letter-spacing: -0.02em;
   opacity: 0.72;
 }
 .stackTitle {
-  font-size: clamp(1.75rem, 1.1rem + 2.2vw, 3.25rem);
+  font-size: clamp(28px, 17.6px + 2.2vw, 52px);
   line-height: 1.04;
   font-weight: 700;
   letter-spacing: -0.03em;
 }
 .stackBody {
-  font-size: 1.125rem;
-  max-width: 30rem;
+  font-size: 18px;
+  max-width: 480px;
   opacity: 0.92;
 }
 .stackExtra {
-  max-width: 30rem;
+  max-width: 480px;
   padding-top: 16px;
   border-top: 1px solid rgb(255 255 255 / 0.22);
-  font-size: 1rem;
+  font-size: 16px;
   opacity: 0.92;
 }
 .stackCard[data-tone="tint"] .stackExtra {
@@ -1447,7 +1453,7 @@
   gap: 10px;
   color: var(--white);
   opacity: 0.6;
-  font-size: 0.75rem;
+  font-size: 12px;
   font-weight: 600;
   letter-spacing: 0.14em;
   text-transform: uppercase;
@@ -1457,14 +1463,14 @@
   position: absolute;
   top: 8px;
   right: 24px;
-  font-size: clamp(6rem, 12vw, 12rem);
+  font-size: clamp(96px, 12vw, 192px);
   line-height: 1;
   font-weight: 800;
   letter-spacing: -0.06em;
   opacity: 0.14;
 }
 .stackPanelLabel {
-  font-size: 0.75rem;
+  font-size: 12px;
   font-weight: 600;
   letter-spacing: 0.14em;
   text-transform: uppercase;
@@ -1478,7 +1484,7 @@
   padding: 8px 14px;
   border-radius: 999px;
   border: 1px solid rgb(255 255 255 / 0.32);
-  font-size: 0.9375rem;
+  font-size: 15px;
   font-weight: 600;
 }
 @media (min-width: 960px) {
@@ -1527,7 +1533,7 @@
   padding-right: 16px;
 }
 .statValue {
-  font-size: clamp(2.25rem, 1.4rem + 3vw, 4.5rem);
+  font-size: clamp(36px, 22.4px + 3vw, 72px);
   line-height: 1;
   font-weight: 700;
   letter-spacing: -0.04em;
@@ -1538,7 +1544,7 @@
 .statLabel {
   padding-top: 14px;
   border-top: 1px solid var(--line);
-  font-size: 0.9375rem;
+  font-size: 15px;
   line-height: 1.45;
   color: var(--muted);
 }
@@ -1574,7 +1580,7 @@
   border: 1px solid var(--line-strong);
   border-radius: 999px;
   background: var(--white);
-  font-size: 0.9375rem;
+  font-size: 15px;
   font-weight: 600;
   color: var(--ink);
   cursor: pointer;
@@ -1703,7 +1709,7 @@
   fill: var(--navy);
 }
 .mapCaption {
-  font-size: 0.8125rem;
+  font-size: 13px;
   color: var(--subtle);
 }
 .regionPanel {
@@ -1711,13 +1717,13 @@
   gap: 10px;
 }
 .cities {
-  font-size: 0.9375rem;
+  font-size: 15px;
   font-weight: 600;
   color: var(--blue);
 }
 .focus {
   color: var(--muted);
-  font-size: 1.0625rem;
+  font-size: 17px;
 }
 .regionCols {
   display: grid;
@@ -1732,7 +1738,7 @@
   }
 }
 .miniHead {
-  font-size: 0.75rem;
+  font-size: 12px;
   font-weight: 600;
   letter-spacing: 0.14em;
   text-transform: uppercase;
@@ -1755,12 +1761,12 @@
 }
 .closingLine {
   margin-top: clamp(56px, 7vw, 96px);
-  font-size: clamp(1.25rem, 1rem + 1vw, 1.75rem);
+  font-size: clamp(20px, 16px + 1vw, 28px);
   line-height: 1.35;
   font-weight: 600;
   letter-spacing: -0.015em;
   color: var(--navy);
-  max-width: 44rem;
+  max-width: 704px;
 }
 
 /* ---- 5. why SFJ + fanned cards (Engage "Why Attend") --------------------- */
@@ -1780,7 +1786,7 @@
   margin-bottom: 16px;
 }
 .whyQuote p {
-  font-size: clamp(1.25rem, 1rem + 0.8vw, 1.625rem);
+  font-size: clamp(20px, 16px + 0.8vw, 26px);
   line-height: 1.4;
   font-weight: 500;
   letter-spacing: -0.01em;
@@ -1788,7 +1794,7 @@
 }
 .whyQuote figcaption {
   margin-top: 16px;
-  font-size: 0.75rem;
+  font-size: 12px;
   font-weight: 600;
   letter-spacing: 0.14em;
   text-transform: uppercase;
@@ -1834,7 +1840,7 @@
 .fanNum {
   margin-bottom: auto;
   padding-bottom: 28px;
-  font-size: 2.75rem;
+  font-size: 44px;
   line-height: 1;
   font-weight: 600;
   letter-spacing: -0.04em;
@@ -1849,13 +1855,13 @@
   color: var(--white);
 }
 .fanTitle {
-  font-size: 1.25rem;
+  font-size: 20px;
   line-height: 1.2;
   font-weight: 700;
   letter-spacing: -0.015em;
 }
 .fanBody {
-  font-size: 0.9375rem;
+  font-size: 15px;
   line-height: 1.5;
   opacity: 0.88;
 }
@@ -1871,7 +1877,7 @@
     left: 50%;
     translate: -50% 0;
     white-space: nowrap;
-    font-size: clamp(5rem, 10vw, 10rem);
+    font-size: clamp(80px, 10vw, 160px);
     line-height: 1;
     font-weight: 800;
     letter-spacing: -0.05em;
@@ -1921,7 +1927,7 @@
   border: 1px solid var(--line-strong);
   border-radius: 999px;
   background: var(--white);
-  font-size: 0.875rem;
+  font-size: 14px;
   font-weight: 600;
   color: var(--ink);
   cursor: pointer;
@@ -1969,13 +1975,13 @@
   box-shadow: 0 20px 40px -28px rgb(13 51 109 / 0.4);
 }
 .deptName {
-  font-size: 1.125rem;
+  font-size: 18px;
   line-height: 1.3;
   font-weight: 700;
   color: var(--navy);
 }
 .deptRoles {
-  font-size: 0.9375rem;
+  font-size: 15px;
   color: var(--muted);
 }
 .deptMeta {
@@ -1986,14 +1992,14 @@
   gap: 10px;
 }
 .deptMeta dt {
-  font-size: 0.6875rem;
+  font-size: 11px;
   font-weight: 600;
   letter-spacing: 0.14em;
   text-transform: uppercase;
   color: var(--subtle);
 }
 .deptMeta dd {
-  font-size: 0.9375rem;
+  font-size: 15px;
   color: var(--ink);
 }
 .certPath {
@@ -2012,11 +2018,11 @@
   color: var(--white);
 }
 .ctaBand p {
-  font-size: clamp(1.375rem, 1rem + 1.4vw, 2.25rem);
+  font-size: clamp(22px, 16px + 1.4vw, 36px);
   line-height: 1.2;
   font-weight: 600;
   letter-spacing: -0.02em;
-  max-width: 40rem;
+  max-width: 640px;
 }
 @media (min-width: 900px) {
   .ctaBand {
@@ -2087,7 +2093,7 @@
   color: var(--navy);
 }
 .bigStat {
-  font-size: clamp(4rem, 3rem + 4vw, 7rem);
+  font-size: clamp(64px, 48px + 4vw, 112px);
   line-height: 0.9;
   font-weight: 700;
   letter-spacing: -0.05em;
@@ -2097,7 +2103,7 @@
 .panelSource {
   margin-top: auto;
   padding-top: 16px;
-  font-size: 0.8125rem;
+  font-size: 13px;
   color: rgb(255 255 255 / 0.7);
 }
 .schemeList li {
@@ -2112,7 +2118,7 @@
   border-radius: 12px;
   background: var(--tint);
   border: 1px solid var(--line);
-  font-size: 0.875rem;
+  font-size: 14px;
   line-height: 1.55;
   color: #364153;
 }
@@ -2157,13 +2163,13 @@
     margin-top: 0;
   }
   .meetGrid[data-solo] .meetLead {
-    font-size: clamp(1.25rem, 1.8vw, 1.625rem);
+    font-size: clamp(20px, 1.8vw, 26px);
     line-height: 1.45;
   }
 }
 .meetLead {
-  font-size: 1.125rem;
-  max-width: 30rem;
+  font-size: 18px;
+  max-width: 480px;
 }
 .contactCard {
   margin-top: 16px;
@@ -2195,12 +2201,12 @@
   font-weight: 700;
 }
 .contactName {
-  font-size: 1.25rem;
+  font-size: 20px;
   font-weight: 700;
   color: var(--white);
 }
 .contactRole {
-  font-size: 0.9375rem;
+  font-size: 15px;
   color: var(--blue-300);
 }
 .contactLinks {
@@ -2223,7 +2229,7 @@
 }
 .contactKey {
   min-width: 84px;
-  font-size: 0.75rem;
+  font-size: 12px;
   font-weight: 600;
   letter-spacing: 0.14em;
   text-transform: uppercase;
@@ -2233,7 +2239,7 @@
   display: flex;
   align-items: center;
   gap: 16px;
-  font-size: 0.875rem;
+  font-size: 14px;
 }
 .qr img {
   width: 120px;
@@ -2256,7 +2262,7 @@
   gap: 24px;
 }
 .formNote {
-  font-size: 0.875rem;
+  font-size: 14px;
   color: var(--subtle);
 }
 .formGrid {
@@ -2274,7 +2280,7 @@
 }
 .field label,
 .fieldset legend {
-  font-size: 0.875rem;
+  font-size: 14px;
   font-weight: 600;
   color: var(--ink);
 }
@@ -2291,7 +2297,7 @@
   border: 1px solid var(--line-strong);
   border-radius: 10px;
   background: var(--white);
-  font-size: 1rem;
+  font-size: 16px;
   line-height: 1.4;
   color: var(--ink);
   transition: border-color 0.2s, box-shadow 0.2s;
@@ -2328,7 +2334,7 @@
   padding: 0 16px;
   border: 1px solid var(--line-strong);
   border-radius: 999px;
-  font-size: 0.9375rem;
+  font-size: 15px;
   font-weight: 500;
   cursor: pointer;
   transition: background 0.2s, border-color 0.2s;
@@ -2353,7 +2359,7 @@
   display: flex;
   gap: 12px;
   align-items: flex-start;
-  font-size: 0.875rem;
+  font-size: 14px;
   line-height: 1.55;
   color: var(--muted);
 }
@@ -2377,7 +2383,7 @@
   border-radius: 10px;
   background: #fef2f2;
   color: #9f0712;
-  font-size: 0.9375rem;
+  font-size: 15px;
 }
 .formDone {
   display: grid;
@@ -2386,7 +2392,7 @@
   color: var(--muted);
 }
 .formDoneTitle {
-  font-size: 1.75rem;
+  font-size: 28px;
   font-weight: 700;
   letter-spacing: -0.02em;
   color: var(--navy);
@@ -2408,7 +2414,7 @@
 }
 .locLabel {
   padding-top: 10px;
-  font-size: 0.875rem;
+  font-size: 14px;
   font-weight: 600;
   color: var(--subtle);
 }
@@ -2417,7 +2423,7 @@
   gap: 28px;
 }
 .locVenue {
-  font-size: clamp(2rem, 1.3rem + 2.4vw, 3.5rem);
+  font-size: clamp(32px, 20.8px + 2.4vw, 56px);
   line-height: 1.05;
   font-weight: 700;
   letter-spacing: -0.03em;
@@ -2436,7 +2442,7 @@
   }
 }
 .locMeta dt {
-  font-size: 0.75rem;
+  font-size: 12px;
   font-weight: 600;
   letter-spacing: 0.14em;
   text-transform: uppercase;
@@ -2444,13 +2450,13 @@
   margin-bottom: 6px;
 }
 .locMeta dd {
-  font-size: 1.125rem;
+  font-size: 18px;
   font-weight: 600;
   line-height: 1.35;
   color: var(--navy);
 }
 .stallNo {
-  font-size: 2rem !important;
+  font-size: 32px !important;
   line-height: 1 !important;
   color: var(--blue) !important;
 }
@@ -2465,7 +2471,7 @@
   border-top: 1px solid var(--line-strong);
   padding-block: 56px 32px;
   color: var(--ink);
-  font-size: 0.875rem;
+  font-size: 14px;
 }
 .footerGrid {
   display: grid;
@@ -2502,11 +2508,11 @@
 }
 .footerSmall {
   display: block;
-  font-size: 0.8125rem;
+  font-size: 13px;
   color: var(--muted);
 }
 .footerHead {
-  font-size: 0.75rem;
+  font-size: 12px;
   font-weight: 600;
   letter-spacing: 0.08em;
   text-transform: uppercase;
@@ -2543,7 +2549,7 @@
   padding: 14px;
   border: 1px solid var(--line);
   border-radius: 10px;
-  font-size: 0.8125rem;
+  font-size: 13px;
   color: var(--muted);
 }
 .footerAddress strong {
@@ -2560,7 +2566,7 @@
   margin-top: 40px;
   padding-top: 24px;
   border-top: 1px solid var(--line-strong);
-  font-size: 0.8125rem;
+  font-size: 13px;
   line-height: 1.6;
   color: var(--muted);
 }
@@ -2571,7 +2577,7 @@
   gap: 16px;
   justify-content: space-between;
   align-items: center;
-  font-size: 0.8125rem;
+  font-size: 13px;
   color: var(--muted);
 }
 .footerBottom ul {
@@ -2613,7 +2619,7 @@
   padding-right: 16px;
 }
 .infoGrid dt {
-  font-size: 0.75rem;
+  font-size: 12px;
   font-weight: 600;
   letter-spacing: 0.14em;
   text-transform: uppercase;
@@ -2621,13 +2627,13 @@
   margin-bottom: 6px;
 }
 .infoGrid dd {
-  font-size: 1.0625rem;
+  font-size: 17px;
   font-weight: 600;
   line-height: 1.35;
   color: var(--navy);
 }
 .infoGrid .stallNo {
-  font-size: 1.75rem !important;
+  font-size: 28px !important;
 }
 @media (min-width: 900px) {
   .infoGrid {
@@ -2691,12 +2697,12 @@
   border: 2px solid var(--line-strong);
   background: var(--white);
   color: var(--navy);
-  font-size: 1rem;
+  font-size: 16px;
   font-weight: 700;
   transition: background 0.3s, border-color 0.3s, color 0.3s, box-shadow 0.3s;
 }
 .ecapName {
-  font-size: 1.0625rem;
+  font-size: 17px;
   font-weight: 600;
   color: var(--muted);
   transition: color 0.3s;
@@ -2833,7 +2839,7 @@
   color: var(--white);
 }
 .whyVisitFallback span:first-child {
-  font-size: clamp(3rem, 2rem + 4vw, 6rem);
+  font-size: clamp(48px, 32px + 4vw, 96px);
   line-height: 1;
   font-weight: 800;
   letter-spacing: -0.05em;
@@ -2848,16 +2854,16 @@
 }
 .whyVisitHead {
   margin-bottom: 12px;
-  font-size: clamp(1.75rem, 1.2rem + 1.6vw, 2.5rem);
+  font-size: clamp(28px, 19.2px + 1.6vw, 40px);
   line-height: 1.1;
   font-weight: 700;
   letter-spacing: -0.03em;
   color: var(--navy);
 }
 .whyVisitText p {
-  font-size: 1.0625rem;
+  font-size: 17px;
   color: var(--muted);
-  max-width: 36rem;
+  max-width: 576px;
 }
 
 /* ---- 8b. optional testimonials ------------------------------------------ */
@@ -2895,7 +2901,7 @@
   border-color: var(--blue-100);
 }
 .testiCard blockquote p {
-  font-size: 1.25rem;
+  font-size: 20px;
   line-height: 1.45;
   font-weight: 500;
 }
@@ -2908,7 +2914,7 @@
   display: grid;
 }
 .testiWho span {
-  font-size: 0.875rem;
+  font-size: 14px;
   opacity: 0.85;
 }
 
@@ -2924,7 +2930,7 @@
 .topicsLead {
   padding-bottom: 16px;
   border-bottom: 1px solid rgb(255 255 255 / 0.16);
-  font-size: 0.75rem;
+  font-size: 12px;
   font-weight: 600;
   letter-spacing: 0.14em;
   text-transform: uppercase;
@@ -2942,7 +2948,7 @@
   border-bottom: 1px solid rgb(255 255 255 / 0.16);
 }
 .topicTitle {
-  font-size: clamp(1.25rem, 1rem + 0.8vw, 1.75rem);
+  font-size: clamp(20px, 16px + 0.8vw, 28px);
   line-height: 1.15;
   font-weight: 700;
   letter-spacing: -0.02em;
@@ -2952,8 +2958,8 @@
   display: none;
 }
 .topicBody {
-  max-width: 34rem;
-  font-size: 0.9375rem;
+  max-width: 544px;
+  font-size: 15px;
   color: rgb(255 255 255 / 0.82);
 }
 .topicBtn {
@@ -2967,7 +2973,7 @@
   border-radius: 10px;
   background: transparent;
   color: var(--white);
-  font-size: 0.9375rem;
+  font-size: 15px;
   font-weight: 600;
   white-space: nowrap;
   cursor: pointer;
@@ -2991,7 +2997,7 @@
     padding-left: 30%;
     background: var(--grad);
     clip-path: polygon(22% 0, 100% 0, 78% 100%, 0 100%);
-    font-size: 1.25rem;
+    font-size: 20px;
     font-weight: 700;
     color: var(--white);
   }
