@@ -1,0 +1,25 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//SFJ Business Solutions//MHES 2026//EN
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+BEGIN:VTIMEZONE
+TZID:Asia/Kolkata
+BEGIN:STANDARD
+DTSTART:19700101T000000
+TZOFFSETFROM:+0530
+TZOFFSETTO:+0530
+TZNAME:IST
+END:STANDARD
+END:VTIMEZONE
+BEGIN:VEVENT
+UID:sfj-mhes-2026-stall7@sfjbs.com
+DTSTAMP:20261128T000000Z
+DTSTART;TZID=Asia/Kolkata:20261202T090000
+DTEND;TZID=Asia/Kolkata:20261203T180000
+SUMMARY:Meet SFJ Business Solutions @ Stall 30 - MHES 2026
+LOCATION:Hotel Sahara Star\, Mumbai
+DESCRIPTION:Visit SFJ Business Solutions at Stall 30\, MHES 2026\, Hotel Sahara Star\, Mumbai (2-3 Dec 2026). Contact: Nitin Sapre\, Director\, +91 98200 26044\, nitin.sapre@sfjbs.com. https://www.sfjbs.com/events
+URL:https://www.sfjbs.com/events
+END:VEVENT
+END:VCALENDAR
