@@ -1,0 +1,3094 @@
+/* ==========================================================================
+   SFJ × MHES 2026 — event page styles (CSS Module, scoped to .root)
+   Brand (sfjbs.com): Geist · navy #0D336D · blue-600 #155DFC · indigo-600
+   #4F39F6 (Login gradient) · white background.
+   Layout and UI patterns follow engage.element451.com: two-tier header,
+   photo hero with white corner + ticket CTA + angled band + ticker,
+   floating cards, stacked "day" cards, fanned cards, register block,
+   location block.
+   ========================================================================== */
+
+.root {
+  --navy: #0d336d;
+  --navy-deep: #0a2752;
+  --blue: #155dfc;
+  --blue-700: #1447e6;
+  --indigo: #4f39f6;
+  --blue-50: #eff6ff;
+  --blue-100: #dbeafe;
+  --blue-300: #8ec5ff;
+  --ink: #101828;
+  --text: #1e2939;
+  --muted: #4a5565;
+  --subtle: #6a7282;
+  --line: #e5e7eb;
+  --line-strong: #d1d5dc;
+  --tint: #f8fafc;
+  --white: #ffffff;
+  --radius: 16px;
+  --radius-lg: 24px;
+  --gutter: clamp(16px, 4vw, 32px);
+  /* sfjbs.com's navbar is a fixed, floating pill over the top of the page
+     (src/components/Navigation.tsx: 18px margin + 24px padding + the bar).
+     The hero keeps its photo behind it and starts its content below it. */
+  --site-nav: 96px;
+  --section-y: clamp(80px, 10vw, 144px);
+  --topbar-h: 40px;
+  --nav-h: 72px;
+  --header-h: calc(var(--topbar-h) + var(--nav-h));
+  --ease: cubic-bezier(0.2, 0.7, 0.2, 1);
+  --grad: linear-gradient(135deg, var(--blue), var(--indigo));
+
+  font-family: var(--mhes-font), "Geist", ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  font-size: 1.0625rem;
+  line-height: 1.6;
+  color: var(--text);
+  background: var(--white);
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+  overflow-x: clip;
+}
+
+/* ---- local reset (works with or without Tailwind preflight) ------------ */
+.root *,
+.root *::before,
+.root *::after {
+  box-sizing: border-box;
+}
+.root :where(h1, h2, h3, h4, p, ul, ol, dl, dd, figure, blockquote, fieldset) {
+  margin: 0;
+  padding: 0;
+}
+.root :where(ul, ol) {
+  list-style: none;
+}
+.root :where(a) {
+  color: inherit;
+  text-decoration: none;
+}
+.root :where(button, input, select, textarea) {
+  font: inherit;
+  color: inherit;
+}
+.root :where(img, svg) {
+  display: block;
+  max-width: 100%;
+}
+.root :focus-visible {
+  outline: 3px solid var(--blue);
+  outline-offset: 3px;
+}
+.root section[id] {
+  scroll-margin-top: var(--site-nav);
+}
+@media (min-width: 1024px) {
+  .root {
+    --site-nav: 80px;
+  }
+}
+
+.nowrap {
+  white-space: nowrap;
+}
+.srOnly {
+  position: absolute !important;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+.skip {
+  position: fixed;
+  left: 16px;
+  top: -64px;
+  z-index: 100;
+  padding: 12px 18px;
+  border-radius: 10px;
+  background: var(--navy);
+  color: var(--white);
+  font-weight: 600;
+  transition: top 0.2s;
+}
+.skip:focus {
+  top: 16px;
+}
+
+/* ---- layout primitives -------------------------------------------------- */
+.container {
+  width: 100%;
+  max-width: calc(1280px + var(--gutter) * 2);
+  margin-inline: auto;
+  padding-inline: var(--gutter);
+}
+.section {
+  padding-block: var(--section-y);
+}
+.sectionLine {
+  border-top: 1px solid var(--line);
+}
+.sectionHead {
+  max-width: 920px;
+  margin-bottom: clamp(48px, 6vw, 80px);
+  display: grid;
+  gap: 20px;
+}
+
+/* ---- typography ---------------------------------------------------------- */
+.eyebrow,
+.eyebrowLight {
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--blue);
+}
+.eyebrowLight {
+  color: var(--blue-300);
+}
+.display {
+  font-size: clamp(2.5rem, 0.9rem + 6.2vw, 7rem);
+  line-height: 1;
+  font-weight: 700;
+  letter-spacing: -0.04em;
+  color: var(--navy);
+  text-wrap: balance;
+}
+.h2 {
+  font-size: clamp(2.25rem, 1.3rem + 3.2vw, 4.25rem);
+  line-height: 1.05;
+  font-weight: 700;
+  letter-spacing: -0.03em;
+  color: var(--navy);
+  text-wrap: balance;
+}
+.h2Sm {
+  font-size: clamp(1.75rem, 1.2rem + 1.6vw, 2.5rem);
+  line-height: 1.1;
+  font-weight: 700;
+  letter-spacing: -0.025em;
+  color: inherit;
+  text-wrap: balance;
+}
+.h2Light {
+  font-size: clamp(2.25rem, 1.2rem + 3.4vw, 4.5rem);
+  line-height: 1.02;
+  font-weight: 700;
+  letter-spacing: -0.035em;
+  color: var(--white);
+  text-wrap: balance;
+}
+.h2Sub {
+  display: block;
+  margin-top: 12px;
+  font-size: clamp(1.25rem, 1rem + 1vw, 1.75rem);
+  line-height: 1.3;
+  font-weight: 600;
+  letter-spacing: -0.015em;
+  color: var(--blue-300);
+}
+.h3Lg {
+  font-size: clamp(1.5rem, 1.2rem + 1vw, 2rem);
+  line-height: 1.15;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  color: var(--navy);
+}
+.accentText {
+  color: var(--blue);
+}
+.bodyLg {
+  font-size: clamp(1.0625rem, 1rem + 0.3vw, 1.25rem);
+  line-height: 1.6;
+  color: var(--muted);
+  max-width: 44rem;
+}
+.footnote {
+  margin-top: 40px;
+  font-size: 0.8125rem;
+  line-height: 1.6;
+  color: var(--subtle);
+  max-width: 62rem;
+}
+
+/* ---- buttons & links ----------------------------------------------------- */
+/* Engage-style split button: white label + separate gradient arrow square */
+.splitBtn {
+  display: inline-flex;
+  align-items: stretch;
+  gap: 4px;
+  min-height: 48px;
+  font-size: 0.9375rem;
+  font-weight: 600;
+  line-height: 1.2;
+  white-space: nowrap;
+}
+.splitLabel {
+  display: inline-flex;
+  align-items: center;
+  padding: 0 18px;
+  border-radius: 10px;
+  background: var(--white);
+  color: var(--ink);
+  border: 1px solid var(--line-strong);
+  transition: border-color 0.2s;
+}
+.arrowBox {
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+  width: 48px;
+  min-height: 48px;
+  border-radius: 10px;
+  background: var(--grad);
+  color: var(--white);
+  box-shadow: 0 8px 18px -8px rgb(21 93 252 / 0.6);
+}
+.arrowBox svg {
+  transition: transform 0.25s var(--ease);
+}
+.splitBtn:hover .splitLabel,
+.ticket:hover .ticketCard {
+  border-color: var(--navy);
+}
+.splitBtn:hover .arrowBox svg,
+.ticket:hover .arrowBox svg {
+  transform: translateX(3px);
+}
+.splitOnDark .splitLabel {
+  border-color: transparent;
+}
+
+.btnPrimary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 52px;
+  padding: 0 26px;
+  border-radius: 10px;
+  border: 0;
+  font-size: 1rem;
+  font-weight: 600;
+  color: var(--white);
+  background: linear-gradient(90deg, var(--blue), var(--indigo));
+  box-shadow: 0 8px 20px -8px rgb(21 93 252 / 0.55);
+  cursor: pointer;
+  transition: transform 0.2s var(--ease), box-shadow 0.2s var(--ease);
+}
+.btnPrimary:hover {
+  background: linear-gradient(90deg, var(--blue-700), #432dd7);
+  transform: translateY(-1px);
+}
+.btnPrimary:disabled {
+  opacity: 0.6;
+  cursor: progress;
+  transform: none;
+}
+.textLink {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-weight: 600;
+  color: var(--blue);
+  text-decoration: underline;
+  text-decoration-color: transparent;
+  text-underline-offset: 4px;
+  transition: text-decoration-color 0.2s;
+}
+.textLink:hover {
+  text-decoration-color: currentColor;
+}
+
+/* ---- 0. header (two-tier, Engage pattern) -------------------------------- */
+.header {
+  position: fixed;
+  inset: 0 0 auto 0;
+  z-index: 50;
+  transition: transform 0.35s var(--ease);
+}
+.header[data-scrolled]:not([data-open]) {
+  transform: translateY(calc(var(--topbar-h) * -1));
+}
+.topbar {
+  height: var(--topbar-h);
+  background: var(--navy-deep);
+  color: var(--white);
+  font-size: 0.8125rem;
+}
+.topbarInner {
+  max-width: calc(1280px + var(--gutter) * 2);
+  height: 100%;
+  margin-inline: auto;
+  padding-inline: var(--gutter);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+}
+.topbarInner p {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-width: 0;
+}
+.topbarPill {
+  flex-shrink: 0;
+  padding: 3px 10px;
+  border-radius: 999px;
+  background: rgb(255 255 255 / 0.16);
+  font-weight: 600;
+}
+.topbarText {
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  color: rgb(255 255 255 / 0.85);
+}
+.topbarLink {
+  display: none;
+  font-weight: 600;
+  white-space: nowrap;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+@media (min-width: 640px) {
+  .topbarLink {
+    display: inline;
+  }
+}
+.navRow {
+  background: var(--white);
+  transition: box-shadow 0.3s;
+}
+.header[data-scrolled] .navRow {
+  box-shadow: 0 1px 0 var(--line), 0 10px 28px -18px rgb(16 24 40 / 0.25);
+}
+.headerInner {
+  max-width: calc(1280px + var(--gutter) * 2);
+  margin-inline: auto;
+  padding-inline: var(--gutter);
+  height: var(--nav-h);
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  transition: height 0.3s var(--ease);
+}
+.header[data-scrolled] .headerInner {
+  height: 64px;
+}
+.logoLink {
+  display: inline-flex;
+  flex-shrink: 0;
+}
+.logo {
+  height: 64px;
+  width: auto;
+  transition: height 0.3s var(--ease);
+}
+.header[data-scrolled] .logo {
+  height: 56px;
+}
+.nav {
+  display: none;
+  flex: 1;
+  justify-content: center;
+}
+.nav ul {
+  display: flex;
+  gap: 6px;
+}
+.nav a {
+  display: inline-block;
+  padding: 8px 14px;
+  border-radius: 8px;
+  background: #f3f5f9;
+  font-size: 0.8125rem;
+  font-weight: 600;
+  color: var(--ink);
+  transition: background 0.2s, color 0.2s;
+}
+.nav a:hover {
+  background: var(--blue-50);
+  color: var(--blue);
+}
+.headerActions {
+  margin-left: auto;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.headerActions .splitBtn {
+  min-height: 44px;
+}
+.headerActions .arrowBox {
+  width: 44px;
+  min-height: 44px;
+}
+.loginBtn {
+  display: none;
+  padding: 8px 12px;
+  font-size: 0.875rem;
+  font-weight: 600;
+  color: var(--ink);
+  border-radius: 8px;
+}
+.loginBtn:hover {
+  color: var(--blue);
+}
+.hideXs {
+  display: none;
+}
+@media (min-width: 400px) {
+  .hideXs {
+    display: inline;
+  }
+}
+.menuBtn {
+  display: inline-grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border: 0;
+  border-radius: 10px;
+  background: transparent;
+  color: var(--ink);
+  cursor: pointer;
+}
+.menuBtn:hover {
+  background: var(--blue-50);
+}
+.mobileNav {
+  border-top: 1px solid var(--line);
+  background: var(--white);
+  padding: 8px var(--gutter) 16px;
+}
+.mobileNav[hidden] {
+  display: none;
+}
+.mobileNav a {
+  display: block;
+  padding: 14px 4px;
+  font-weight: 600;
+  border-bottom: 1px solid var(--line);
+}
+@media (min-width: 1024px) {
+  .nav,
+  .loginBtn {
+    display: flex;
+  }
+  .menuBtn,
+  .mobileNav {
+    display: none;
+  }
+}
+
+/* ---- 1. hero (Engage pattern) -------------------------------------------- */
+/* The hero is a size container. On desktop every hero measurement is in cqw
+   (1% of the hero's width), the way the Engage hero scales everything with the
+   page width, so the shapes, text and photo keep the same composition at every
+   desktop size. Shape numbers come from engage.element451.com (1440px layout). */
+.hero {
+  position: relative;
+  container-type: inline-size;
+}
+.heroStage {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  --band-h: clamp(120px, 26vw, 220px); /* phones/tablets: tall enough for the whole STALL 30 word */
+  background: var(--navy-deep);
+}
+.heroPhoto {
+  position: absolute;
+  inset: 0;
+  z-index: -2;
+}
+.heroPhoto::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  opacity: 0.1; /* navy shade at 10% strength */
+  /* Strong behind the text column, then fades out fast so the speaker
+     (about 45–60% across on desktop) is barely tinted. */
+  background:
+    linear-gradient(90deg, rgb(10 39 82 / 0.92) 0%, rgb(10 39 82 / 0.8) 30%, rgb(10 39 82 / 0.3) 46%, rgb(10 39 82 / 0.08) 60%, rgb(10 39 82 / 0.04) 100%),
+    linear-gradient(0deg, rgb(10 39 82 / 0.4), transparent 35%);
+}
+.heroImg {
+  object-fit: cover;
+  /* Photo box is 120% of the hero width (next/image sets width:100% inline, hence
+     !important). It is shifted left by 15% of the hero width (12.5% of its own
+     120% width) and up by 5% of the hero height; the strip this opens at the
+     bottom sits under the blue band and ticker. scaleX(-1) mirrors the photo. */
+  width: 120% !important;
+  max-width: none; /* overrides the .root img { max-width: 100% } reset */
+  transform: translate(-12.5%, -5%) scaleX(-1);
+  object-position: 50% 30%;
+}
+/* white top shape + blue bottom band (desktop only, see the 1024px block) */
+.heroShapes {
+  display: none;
+}
+.heroInner {
+  /* headline size, shared with the tagline offset that lines the columns up */
+  --hero-h1: clamp(2.75rem, 1.1rem + 4.6vw, 6rem);
+  position: relative;
+  z-index: 1;
+  flex: 1;
+  display: grid;
+  gap: 36px;
+  align-content: start;
+  padding-block: calc(var(--site-nav) + 24px) calc(var(--band-h) * 0.55 + 32px);
+}
+.heroMain {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 28px;
+  color: var(--white);
+}
+/* Engage headline metrics: weight 600, line-height 1.1, tracking -0.02em */
+.heroTitle {
+  font-size: var(--hero-h1);
+  line-height: 1.1;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+  color: var(--white);
+  max-width: 12ch;
+  /* keeps the headline legible where the lighter shade lets the photo through */
+  text-shadow: 0 2px 28px rgb(10 39 82 / 0.55);
+}
+.heroTitle span {
+  color: var(--white);
+}
+.heroActions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 16px 24px;
+}
+/* Engage "ticket" CTA. On hover/focus the row slides right by one arrow, so a
+   second arrow enters on the left and the right one slides out (clipped). */
+.ticket {
+  --arrow-w: 68px;
+  --ticket-gap: 6px;
+  display: inline-flex;
+  min-height: 64px;
+  /* clips left/right only, so the card's drop shadow still shows */
+  clip-path: inset(-48px 0 -48px 0);
+}
+.ticketTrack {
+  display: inline-flex;
+  align-items: stretch;
+  gap: var(--ticket-gap);
+  margin-left: calc(-1 * (var(--arrow-w) + var(--ticket-gap)));
+  transition: translate 0.55s var(--ease);
+}
+.ticket:hover .ticketTrack,
+.ticket:focus-visible .ticketTrack {
+  translate: calc(var(--arrow-w) + var(--ticket-gap)) 0;
+}
+/* the clip would cut a normal focus ring, so ring the card instead */
+.ticket:focus-visible {
+  outline: none;
+}
+.ticket:focus-visible .ticketCard {
+  outline: 3px solid var(--blue-300);
+  outline-offset: 2px;
+}
+.ticketCard {
+  display: inline-flex;
+  align-items: center;
+  gap: 20px;
+  padding: 10px 20px;
+  border-radius: 10px;
+  background: var(--white);
+  color: var(--ink);
+  border: 1px solid transparent;
+  box-shadow: 0 16px 32px -16px rgb(0 0 0 / 0.45);
+  transition: border-color 0.2s;
+}
+.ticketBody {
+  display: grid;
+  line-height: 1.3;
+}
+.ticketTitle {
+  white-space: nowrap;
+  font-size: 1.375rem;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+  text-transform: uppercase;
+  color: var(--navy);
+}
+.ticketMeta {
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  color: var(--muted); /* #4a5565 on white: 7.5:1 (was 50% ink, 3.4:1) */
+}
+.ticketLabel {
+  font-size: 0.875rem;
+  font-weight: 400;
+  text-transform: uppercase;
+}
+.ticket .arrowBox {
+  width: var(--arrow-w);
+  border-radius: 10px;
+}
+@media (max-width: 479px) {
+  .ticket {
+    --arrow-w: 56px;
+  }
+  .ticketLabel {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    white-space: nowrap;
+  }
+}
+
+/* Phones/tablets: the summit logo, tagline and countdown sit on a full-width
+   white panel with a slanted top edge (the mobile form of the desktop white
+   shape). The logo has dark lettering, so it always needs a white ground. */
+.heroAside {
+  --cut: clamp(28px, 7vw, 56px);
+  display: grid;
+  gap: 20px;
+  align-content: start;
+  justify-items: start;
+  margin-inline: calc(-1 * var(--gutter));
+  padding: calc(var(--cut) + 28px) var(--gutter) 36px;
+  background: var(--white);
+  clip-path: polygon(0 var(--cut), 100% 0, 100% 100%, 0 100%);
+  color: var(--ink);
+}
+.heroLogo {
+  order: -1; /* phones: logo heads the panel (it is last in the markup) */
+  display: block;
+  width: min(280px, 72%);
+  height: auto;
+}
+.heroTagline {
+  max-width: 36rem;
+  font-size: clamp(1rem, 0.95rem + 0.3vw, 1.125rem);
+  line-height: 1.55;
+  color: var(--muted);
+}
+.heroAside .countdownLabel,
+.heroAside .countdownStatic,
+.heroAside .countdownUnit {
+  color: var(--subtle);
+}
+.heroAside .countdownValue,
+.heroAside .countdownDone {
+  color: var(--navy);
+}
+/* phones/tablets: angled colour band with oversized word */
+.heroBand {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: var(--band-h);
+  background: var(--blue);
+  clip-path: polygon(0 52%, 72% 0, 100% 28%, 100% 100%, 0 100%);
+  overflow: hidden;
+}
+/* Word fully inside the band. Geist metrics: ascent 1.0em, descent 0.3em, caps
+   0.72em; with line-height 1 the baseline sits 0.15em above the box bottom, so
+   "bottom: X - 0.15em" puts the baseline exactly X above the band's bottom. */
+.heroBand span {
+  position: absolute;
+  left: var(--gutter); /* same left edge as the hero text */
+  bottom: calc(var(--band-h) * 0.1 - 0.15em);
+  /* caps fill the band's lowest (left) part, 10% clear above and below */
+  font-size: calc(var(--band-h) * 0.38);
+  line-height: 1;
+  font-weight: 600;
+  letter-spacing: 0.01em;
+  text-transform: uppercase;
+  white-space: nowrap;
+  color: rgb(255 255 255 / 0.16);
+}
+
+/* Under 1024px the text fills the full width, so the photo becomes its own
+   panel under the white logo panel, cropped on the speaker. The STALL 30 band
+   (absolute, bottom: 0) overlaps its lower edge. */
+@media (max-width: 1023px) {
+  .heroPhoto {
+    position: relative;
+    inset: auto;
+    z-index: 0;
+    order: 1;
+    flex: none;
+    height: clamp(300px, 90vw, 540px);
+    overflow: hidden; /* contains the zoomed photo */
+  }
+  .heroPhoto::after {
+    display: none;
+  }
+  .heroImg {
+    width: 100% !important;
+    /* mirror + 1.35× closer crop around the speaker (origin x stays 50% so the
+       mirror doesn't shift the photo sideways) */
+    transform: scaleX(-1) scale(1.35);
+    transform-origin: 50% 62%;
+    object-position: 20% 45%;
+  }
+  .heroInner {
+    padding-bottom: 0;
+  }
+  /* Tablets: the same lockup as desktop inside the white panel,
+     [ tagline over countdown | logo ], tops aligned, text on one left edge,
+     logo on the panel's right content edge. */
+  @media (min-width: 600px) {
+    .heroAside {
+      grid-template-columns: minmax(0, 1fr) minmax(0, 270px);
+      column-gap: 32px;
+      row-gap: 20px;
+    }
+    .heroLogo {
+      grid-column: 2;
+      grid-row: 1 / span 2;
+      width: 100%;
+    }
+    .heroTagline {
+      grid-column: 1;
+      grid-row: 1;
+      margin-top: -0.4em; /* capitals level with the logo's top */
+    }
+    .heroAside > :not(.heroLogo):not(.heroTagline) {
+      grid-column: 1;
+      grid-row: 2;
+    }
+  }
+  /* flex `order` also changes paint order, so lift the band above the photo */
+  .heroBand {
+    z-index: 1;
+  }
+}
+
+/* Desktop: the Engage composition, measured from its 1440px layout and scaled
+   with the hero width (cqw). */
+@media (min-width: 1024px) {
+  .heroStage {
+    aspect-ratio: 1440 / 868; /* Engage hero proportions; grows if content needs it */
+  }
+  /* one box, rotated 7° about its centre, holding both shapes */
+  .heroShapes {
+    display: block;
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    transform: rotate(7deg);
+    pointer-events: none;
+  }
+  .heroShapes svg {
+    position: absolute;
+    display: block;
+    max-width: none; /* the band is 120% wide; overrides the .root svg reset */
+    overflow: visible;
+  }
+  .heroShapeTop {
+    left: 4.896cqw;
+    top: -15.521cqw;
+    width: 100cqw;
+    height: 42.088cqw;
+    fill: var(--white);
+  }
+  .heroShapeBand {
+    left: -14.271cqw;
+    top: 33.984cqw;
+    width: 120cqw;
+    height: 36.172cqw;
+  }
+  .bandFill {
+    fill: var(--blue);
+  }
+  .bandAccent {
+    fill: var(--blue-300); /* thin accent line along the band's upper-left edge */
+  }
+  .bandEdge {
+    fill: var(--white);
+  }
+  .heroInner {
+    --hero-h1: 5.469cqw; /* Engage: 84px at 1536 = 78.75px at 1440 */
+    /* content area scales with the hero like Engage's (82px sides at 1440),
+       instead of stopping at the page container's 1280px */
+    max-width: none;
+    padding-inline: 5.694cqw;
+    grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr);
+    column-gap: 16.667cqw;
+    row-gap: 3.125cqw;
+    /* the site navbar sits above the hero; 3.5cqw (50px at 1440) matches the
+       gap Engage keeps between its navbar and its headline */
+    padding-top: calc(var(--site-nav) + 2cqw);
+    padding-bottom: 0;
+  }
+  /* headline + button in column 1; the logo lockup in column 2 */
+  .heroMain {
+    display: contents;
+  }
+  .heroTitle {
+    grid-column: 1;
+    grid-row: 1;
+  }
+  .heroActions {
+    grid-column: 1;
+    grid-row: 2;
+  }
+  /* Lockup on the white shape: [ tagline over countdown | summit logo ], in the
+     wide upper part of the shape, clear of its diagonal edge.
+     Alignment rules:
+     - one top line: the tagline's capitals and the logo's top sit on the
+       headline's cap line;
+     - one bottom line: the logo is sized so its bottom meets the countdown's;
+     - one right edge: the logo ends on the content's right edge (the same line
+       as the page's other content);
+     - one left edge for the text: tagline, "Doors open in" and the digits.
+     --lock-text keeps the tagline at 4 lines so the text block's bottom-left
+     corner stays clear of the diagonal. */
+  .heroAside {
+    --lock-text: 16.6cqw;
+    --lock-logo: 18.75cqw; /* logo height = text block height */
+    grid-column: 1 / -1; /* wider than column 2, so span both and align right */
+    grid-row: 1 / span 2;
+    align-self: start;
+    justify-self: end;
+    grid-template-columns: var(--lock-text) var(--lock-logo);
+    column-gap: 1.944cqw;
+    row-gap: 1.389cqw;
+    align-items: start;
+    justify-items: start;
+    margin: calc(0.18 * var(--hero-h1)) 0 0;
+    padding: 0;
+    background: none;
+    clip-path: none;
+  }
+  .heroLogo {
+    grid-column: 2;
+    grid-row: 1 / span 2;
+    width: 100%;
+  }
+  .heroTagline {
+    grid-column: 1;
+    grid-row: 1;
+    max-width: none;
+    font-size: max(14px, 1.1cqw);
+    line-height: 1.45;
+    color: var(--ink);
+    text-wrap: pretty;
+    /* Geist: caps start 0.355em into a 1.45 line box; pull the box up by that
+       so the capitals (not the box) sit on the shared top line */
+    margin-top: -0.355em;
+  }
+  /* the countdown (or its "live now" / "thank you" message after the event) */
+  .heroAside > :not(.heroLogo):not(.heroTagline) {
+    grid-column: 1;
+    grid-row: 2;
+  }
+  .heroAside .countdown {
+    gap: 0.556cqw;
+  }
+  .heroAside .countdownUnits {
+    gap: 1.389cqw;
+  }
+  .heroAside .countdownValue {
+    font-size: 2.2cqw;
+  }
+  .heroAside .countdownLabel,
+  .heroAside .countdownUnit {
+    font-size: max(10px, 0.833cqw);
+  }
+  /* oversized word: not rotated, sits on the band and is cut by the ticker */
+  .heroBand {
+    z-index: 0;
+    inset: auto 0 0 0;
+    height: auto;
+    background: none;
+    clip-path: none;
+    overflow: visible;
+  }
+  /* Whole word visible on the band: left edge on the headline's left edge,
+     baseline 1.2cqw above the ticker, and sized so the caps clear the band's
+     sloped top edge by the same 1.2cqw at the word's left end (the lowest part
+     of the band). The band's top edge is 12cqw above the ticker there. */
+  .heroBand span {
+    left: 5.694cqw;
+    bottom: calc(max(44px, 4.063cqw) + 1.2cqw - 0.15em);
+    font-size: 13.1cqw;
+  }
+  /* the ticker sits over the bottom of the hero, as on Engage */
+  .hero > .ticker {
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    z-index: 2;
+    height: max(44px, 4.063cqw);
+  }
+}
+/* Small desktops (1024–1279px): the shapes shrink with the width but the button
+   has minimum sizes, so tighten it to keep it clear of the blue band. */
+@media (min-width: 1024px) and (max-width: 1279px) {
+  .heroInner {
+    --hero-h1: 5cqw;
+    padding-top: calc(var(--site-nav) + 1cqw);
+  }
+  /* text has minimum sizes here, so the text column is relatively wider and the
+     logo grows with the width: 195px + 159px at 1024 up to 212px + 240px at
+     1279, meeting the 1280px+ layout without a jump */
+  .heroAside {
+    --lock-text: calc(6.94cqw + 123.5px);
+    --lock-logo: calc(31.8cqw - 167px);
+  }
+  .heroTagline {
+    font-size: max(13px, 1.1cqw);
+  }
+  .ticket {
+    --arrow-w: 56px;
+    min-height: 56px;
+  }
+  .ticketTitle {
+    font-size: 1.125rem;
+  }
+}
+
+/* Hero entrance, "before" pose. The inline script in page.tsx sets data-intro
+   while the page is parsing; GSAP (Enhancements.tsx) takes over from this pose
+   and removes the attribute. If JavaScript never runs, these CSS animations
+   finish the pose after 2.5s, so nothing stays hidden or tilted. */
+@media (prefers-reduced-motion: no-preference) {
+  .root[data-intro] .heroBand span {
+    transform: translateY(70%);
+    animation: introEnd 0.8s var(--ease) 2.5s forwards;
+  }
+}
+@media (prefers-reduced-motion: no-preference) and (min-width: 1024px) {
+  .root[data-intro] .heroShapes {
+    transform: none;
+    animation: introShapes 1s var(--ease) 2.5s forwards;
+  }
+  .root[data-intro] .heroPhoto {
+    transform: scale(1.1);
+    animation: introEnd 1s var(--ease) 2.5s forwards;
+  }
+  .root[data-intro] .heroAside {
+    opacity: 0;
+    animation: introEnd 0.8s var(--ease) 2.5s forwards;
+  }
+}
+@keyframes introEnd {
+  to {
+    transform: none;
+    opacity: 1;
+  }
+}
+@keyframes introShapes {
+  to {
+    transform: rotate(7deg);
+  }
+}
+
+/* ticker strip */
+.ticker {
+  height: 52px;
+  display: flex;
+  align-items: center;
+  overflow: hidden;
+  background: var(--navy);
+  color: var(--white);
+}
+.tickerTrack {
+  display: flex;
+  width: max-content;
+  animation: ticker 48s linear infinite;
+}
+.ticker:hover .tickerTrack {
+  animation-play-state: paused;
+}
+.tickerTrack ul {
+  display: flex;
+}
+.tickerTrack li {
+  display: inline-flex;
+  align-items: center;
+  gap: 28px;
+  padding-right: 28px;
+  font-size: 0.9375rem;
+  font-weight: 600;
+  white-space: nowrap;
+}
+.tickerTrack li::after {
+  content: "";
+  width: 9px;
+  height: 11px;
+  background: var(--blue-300);
+  clip-path: polygon(100% 0, 0 50%, 100% 100%);
+}
+@keyframes ticker {
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+/* countdown */
+.countdown {
+  display: grid;
+  gap: 10px;
+}
+.countdownLabel,
+.countdownStatic {
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--subtle);
+}
+.countdownUnits {
+  display: flex;
+  gap: clamp(16px, 3vw, 28px);
+}
+.countdownUnits li {
+  display: grid;
+  gap: 2px;
+}
+.countdownValue {
+  font-size: clamp(1.75rem, 1.4rem + 1vw, 2.25rem);
+  font-weight: 600;
+  line-height: 1;
+  letter-spacing: -0.02em;
+  font-variant-numeric: tabular-nums;
+  color: var(--navy);
+}
+.countdownUnit {
+  font-size: 0.75rem;
+  color: var(--subtle);
+}
+.countdownDone {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 1.125rem;
+  font-weight: 600;
+  color: var(--navy);
+}
+.liveDot {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: var(--blue);
+  animation: pulse 1.8s ease-out infinite;
+}
+@keyframes pulse {
+  0% {
+    box-shadow: 0 0 0 0 rgb(21 93 252 / 0.5);
+  }
+  100% {
+    box-shadow: 0 0 0 12px rgb(21 93 252 / 0);
+  }
+}
+
+/* ---- shared card tones (floating + fan) ---------------------------------- */
+[data-tone="navy"].floatCard,
+[data-tone="navy"].fanCard {
+  background: var(--navy);
+  color: var(--white);
+}
+[data-tone="blue"].floatCard,
+[data-tone="blue"].fanCard {
+  background: var(--blue);
+  color: var(--white);
+}
+[data-tone="ink"].floatCard,
+[data-tone="ink"].fanCard {
+  background: var(--ink);
+  color: var(--white);
+}
+[data-tone="white"].floatCard,
+[data-tone="white"].fanCard {
+  background: var(--white);
+  color: var(--navy);
+  border-color: var(--line);
+}
+[data-tone="tint"].floatCard,
+[data-tone="tint"].fanCard {
+  background: var(--blue-50);
+  color: var(--navy);
+  border-color: var(--blue-100);
+}
+
+/* ---- 2. who we are + floating cards ------------------------------------- */
+.floatSection {
+  /* the bottom cards already sit at the foot of the stage, so the section
+     needs little extra space below them */
+  padding-block: var(--section-y) clamp(32px, 3.5vw, 56px);
+  overflow: hidden;
+}
+/* the ECAP section that follows starts closer, so the two read as one flow */
+.floatSection + .section {
+  padding-top: clamp(48px, 5vw, 80px);
+}
+.floatStage {
+  position: relative;
+  display: grid;
+  gap: 48px;
+}
+.floatCopy {
+  position: relative;
+  z-index: 1;
+  max-width: 640px;
+  margin-inline: auto;
+  display: grid;
+  gap: 20px;
+  justify-items: center;
+  text-align: center;
+}
+/* "Your campus's partner / in employability." on exactly two lines: each line
+   is a block, and the size is capped so the longer line always fits its
+   column ("Your campus's partner" is 10.3em wide in Geist). */
+.whoTitle {
+  font-size: min(clamp(2.25rem, 1.3rem + 3.2vw, 4.25rem), 8.6vw);
+}
+.whoLine {
+  display: block;
+  white-space: nowrap;
+}
+.floatSub {
+  font-size: clamp(1.25rem, 1rem + 0.9vw, 1.625rem);
+  line-height: 1.3;
+  font-weight: 600;
+  letter-spacing: -0.015em;
+  color: var(--navy);
+}
+.floatBody {
+  font-size: 1.125rem;
+  color: var(--muted);
+  max-width: 34rem;
+}
+/* Phones: the 4:3 photo cards are too small for their text two-across, so
+   they sit in one swipeable row (the next card peeks in at the edge). */
+.floatCards {
+  display: flex;
+  gap: 14px;
+  overflow-x: auto;
+  overscroll-behavior-x: contain;
+  scroll-snap-type: x mandatory;
+  scroll-padding-inline: var(--gutter);
+  margin-inline: calc(-1 * var(--gutter));
+  padding: 6px var(--gutter) 30px; /* room for the cards' shadows */
+  scrollbar-width: none;
+}
+.floatCards::-webkit-scrollbar {
+  display: none;
+}
+.floatCards > li {
+  flex: 0 0 min(82%, 340px);
+  scroll-snap-align: start;
+}
+@media (min-width: 560px) {
+  .floatCards {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 20px;
+    overflow: visible;
+    margin-inline: 0;
+    padding: 0;
+  }
+}
+@media (min-width: 900px) {
+  .floatCards {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+.floatCard {
+  --card-pad: 20px;
+  display: grid;
+  gap: 8px;
+  align-content: end;
+  min-height: 150px;
+  height: 100%;
+  padding: var(--card-pad);
+  border: 1px solid transparent;
+  border-radius: 20px;
+  rotate: calc(var(--rot) * 0.3);
+  box-shadow: 0 24px 48px -26px rgb(13 51 109 / 0.45);
+  transition: scale 0.3s var(--ease), box-shadow 0.3s var(--ease);
+}
+.floatKicker {
+  font-size: 0.6875rem;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  opacity: 0.75;
+}
+.floatBig {
+  font-size: clamp(1.5rem, 1.2rem + 1vw, 2.125rem);
+  line-height: 1.05;
+  font-weight: 700;
+  letter-spacing: -0.03em;
+}
+.floatTitle {
+  font-size: 1rem;
+  line-height: 1.35;
+  font-weight: 600;
+}
+@media (min-width: 1200px) {
+  .floatStage {
+    min-height: 860px;
+    align-content: center;
+  }
+  /* the copy takes the space left between the two card columns (260px cards
+     plus 60px clearance each side) */
+  .floatCopy {
+    max-width: min(660px, calc(100% - 640px));
+  }
+  /* between the floating cards: line one fits the gap between the middle cards */
+  .whoTitle {
+    font-size: min(60px, 4.1vw);
+  }
+  .floatCards {
+    display: block;
+    position: absolute;
+    inset: 0 var(--gutter);
+    pointer-events: none;
+  }
+  .floatSlot {
+    position: absolute;
+    width: 260px; /* 260 × 195 (4:3) */
+    pointer-events: auto;
+    transform: translate3d(0, var(--py, 0px), 0);
+    will-change: transform;
+  }
+  /* Two columns of three 4:3 photo cards either side of the copy; small
+     sideways steps and the tilts keep the scattered look. Cards in one column
+     drift at close speeds (content.ts), so they never slide into each other
+     while scrolling. */
+  .floatSlot[data-slot="1"] { top: 0; left: 0; }       /* AWS */
+  .floatSlot[data-slot="4"] { top: 37%; left: 0; }     /* AI-900 → PL-300 */
+  .floatSlot[data-slot="5"] { bottom: 0; left: 0.5%; } /* NSDC */
+  .floatSlot[data-slot="2"] { top: 1.5%; right: 1%; }  /* Microsoft & Oracle */
+  .floatSlot[data-slot="3"] { top: 38%; right: 0; }    /* 50-hour FDP */
+  .floatSlot[data-slot="6"] { bottom: 0; right: 0; }   /* DPDP */
+}
+/* 1200–1279px: less room beside the copy, so slightly smaller cards hugging
+   the edges */
+@media (min-width: 1200px) and (max-width: 1279px) {
+  .floatSlot {
+    width: 236px;
+  }
+  .floatCopy {
+    max-width: calc(100% - 592px); /* 236px cards + 60px clearance each side */
+  }
+}
+@media (min-width: 1200px) {
+  .floatCard {
+    min-height: 168px;
+    rotate: var(--rot);
+    animation: bob 7s ease-in-out infinite;
+    animation-delay: calc(var(--d, 0s) * -1);
+  }
+  .floatCard:hover {
+    scale: 1.05;
+    animation-play-state: paused;
+    box-shadow: 0 32px 60px -24px rgb(13 51 109 / 0.55);
+  }
+}
+@keyframes bob {
+  0%,
+  100% {
+    translate: 0 0;
+  }
+  50% {
+    translate: 0 -10px;
+  }
+}
+
+/* ---- 3. ECAP stacked cards (Engage "Day" cards) -------------------------- */
+.stack {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+.stackCard {
+  display: grid;
+  overflow: hidden;
+  border-radius: 28px;
+  border: 1px solid transparent;
+  box-shadow: 0 30px 60px -40px rgb(13 51 109 / 0.6);
+}
+.stackCard[data-tone="navy"] {
+  background: var(--navy);
+  color: var(--white);
+}
+.stackCard[data-tone="blue"] {
+  background: var(--blue);
+  color: var(--white);
+}
+.stackCard[data-tone="ink"] {
+  background: var(--ink);
+  color: var(--white);
+}
+.stackCard[data-tone="tint"] {
+  background: var(--blue-50);
+  color: var(--navy);
+  border-color: var(--blue-100);
+}
+.stackText {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 16px;
+  padding: clamp(28px, 4.5vw, 64px);
+}
+.stackStep {
+  font-size: clamp(1.375rem, 1rem + 1.4vw, 2.25rem);
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  opacity: 0.72;
+}
+.stackTitle {
+  font-size: clamp(1.75rem, 1.1rem + 2.2vw, 3.25rem);
+  line-height: 1.04;
+  font-weight: 700;
+  letter-spacing: -0.03em;
+}
+.stackBody {
+  font-size: 1.125rem;
+  max-width: 30rem;
+  opacity: 0.92;
+}
+.stackExtra {
+  max-width: 30rem;
+  padding-top: 16px;
+  border-top: 1px solid rgb(255 255 255 / 0.22);
+  font-size: 1rem;
+  opacity: 0.92;
+}
+.stackCard[data-tone="tint"] .stackExtra {
+  border-color: var(--blue-100);
+}
+.stackText .splitBtn {
+  margin-top: auto;
+}
+.stackText .splitLabel {
+  border-color: transparent;
+}
+.stackCard[data-tone="tint"] .splitLabel {
+  border-color: var(--line-strong);
+}
+.stackPanel {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  gap: 16px;
+  min-height: 340px; /* phones: room for the photo above the chips */
+  padding: clamp(28px, 4vw, 56px);
+}
+.stackCard[data-tone="tint"] .stackPanel {
+  color: var(--white); /* label + chips sit on the (navy) photo frame */
+}
+.stackCard[data-tone="tint"] .stackNum {
+  color: var(--navy); /* the number sits on the light card, outside the frame */
+}
+/* Photo frame. Until a photo is set it is a placeholder in the panel colour the
+   card already had (white 8% on navy/ink, navy 28% on blue, navy on the light
+   card) with faint diagonal stripes, so it never changes the card colours. */
+.stackMedia {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  background:
+    repeating-linear-gradient(135deg, rgb(255 255 255 / 0.045) 0 14px, transparent 14px 28px),
+    rgb(255 255 255 / 0.08);
+}
+.stackCard[data-tone="blue"] .stackMedia {
+  background:
+    repeating-linear-gradient(135deg, rgb(255 255 255 / 0.05) 0 14px, transparent 14px 28px),
+    rgb(10 39 82 / 0.28);
+}
+.stackCard[data-tone="tint"] .stackMedia {
+  background:
+    repeating-linear-gradient(135deg, rgb(255 255 255 / 0.05) 0 14px, transparent 14px 28px),
+    var(--navy);
+}
+.stackMedia[data-has-image] {
+  background: var(--navy);
+}
+/* phones/tablets: keep a clear photo band above the chips (faces sit near the
+   top of the photos), photo anchored to its top */
+@media (max-width: 959px) {
+  .stackPanel {
+    padding-top: clamp(190px, 52vw, 320px);
+  }
+  .stackMedia .stackImg {
+    object-position: 50% 0%;
+  }
+}
+/* placeholder label: in the panel's flow, centred in the free space above the
+   panel label and chips, so it can never overlap them */
+.stackMediaHint {
+  position: relative;
+  z-index: 1;
+  align-self: flex-start; /* same left edge as the panel label and chips */
+  margin-block: auto;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  color: var(--white);
+  opacity: 0.6;
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+.stackNum {
+  position: absolute;
+  top: 8px;
+  right: 24px;
+  font-size: clamp(6rem, 12vw, 12rem);
+  line-height: 1;
+  font-weight: 800;
+  letter-spacing: -0.06em;
+  opacity: 0.14;
+}
+.stackPanelLabel {
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+.stackChips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.stackChips li {
+  padding: 8px 14px;
+  border-radius: 999px;
+  border: 1px solid rgb(255 255 255 / 0.32);
+  font-size: 0.9375rem;
+  font-weight: 600;
+}
+@media (min-width: 960px) {
+  .stackCard {
+    grid-template-columns: 1fr 1fr;
+    min-height: 480px;
+    position: sticky;
+    /* clears the site navbar (the step tracker that used to sit above these
+       cards is gone, so they no longer need to stick 152px down) */
+    top: calc(96px + var(--i, 0) * 22px);
+  }
+  .stackPanel {
+    min-height: 0;
+    padding-left: max(9%, 32px);
+  }
+  /* Engage "Day" card frame: slanted left edge, top edge sloping down to the
+     right, rounded top-left corner (curve points sampled for a 28px radius);
+     bottom and right run to the card's own rounded edge. */
+  .stackMedia {
+    clip-path: polygon(6.6% 16.4%, 7% 14.1%, 8% 12.6%, 9.4% 12%, 11.3% 12.4%, 100% 30%, 100% 100%, 0 100%);
+  }
+  /* the photo starts at the frame's top-left line (not the card's top), so
+     heads near the top of a photo land below the sloped edge */
+  .stackMedia .stackImg {
+    top: 11% !important;
+    height: 89% !important;
+    object-position: var(--img-pos, 50% 0%);
+  }
+  .stackPanel {
+    padding-top: 136px; /* keeps the placeholder label below the frame's sloped top */
+  }
+}
+
+/* ---- 4. talent map ------------------------------------------------------- */
+.stats {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 32px 0;
+  margin-bottom: clamp(56px, 7vw, 96px);
+}
+.stats > div {
+  display: flex;
+  flex-direction: column-reverse;
+  justify-content: flex-end;
+  gap: 14px;
+  padding-right: 16px;
+}
+.statValue {
+  font-size: clamp(2.25rem, 1.4rem + 3vw, 4.5rem);
+  line-height: 1;
+  font-weight: 700;
+  letter-spacing: -0.04em;
+  color: var(--blue);
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+.statLabel {
+  padding-top: 14px;
+  border-top: 1px solid var(--line);
+  font-size: 0.9375rem;
+  line-height: 1.45;
+  color: var(--muted);
+}
+@media (min-width: 900px) {
+  .stats {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+  .stats > div {
+    padding-right: 24px;
+  }
+}
+
+/* tabs (shared by talent map + employer matrix) */
+.tabs {
+  display: grid;
+  gap: 32px;
+}
+.tabList {
+  display: flex;
+  gap: 8px;
+  overflow-x: auto;
+  scrollbar-width: none;
+  padding: 4px;
+  margin: -4px;
+}
+.tabList::-webkit-scrollbar {
+  display: none;
+}
+.tab {
+  flex-shrink: 0;
+  min-height: 44px;
+  padding: 0 18px;
+  border: 1px solid var(--line-strong);
+  border-radius: 999px;
+  background: var(--white);
+  font-size: 0.9375rem;
+  font-weight: 600;
+  color: var(--ink);
+  cursor: pointer;
+  transition: background 0.2s, color 0.2s, border-color 0.2s;
+}
+.tab:hover {
+  border-color: var(--navy);
+}
+.tab[aria-selected="true"] {
+  background: var(--navy);
+  border-color: var(--navy);
+  color: var(--white);
+}
+.tabPanel {
+  animation: panelIn 0.45s var(--ease);
+}
+.tabPanel:focus-visible {
+  outline-offset: 8px;
+  border-radius: 8px;
+}
+@keyframes panelIn {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+}
+.mapLayout {
+  display: grid;
+  gap: 40px;
+  align-items: start;
+}
+@media (min-width: 960px) {
+  .mapLayout {
+    grid-template-columns: 5fr 7fr;
+    gap: 64px;
+  }
+}
+.mapFigure {
+  display: grid;
+  gap: 12px;
+}
+.mapSvg {
+  width: 100%;
+  height: auto;
+}
+/* Region tints: three light blues, so no two neighbouring regions share one
+   (Konkan and Marathwada / Pune and Vidarbha never touch). District lines are
+   fine white strokes; the selected region turns SFJ blue. */
+.mapRegion {
+  --tint: #dde8f9;
+  cursor: pointer;
+}
+.mapRegion[data-region="mumbai"],
+.mapRegion[data-region="marathwada"] {
+  --tint: #d0dff7;
+}
+.mapRegion[data-region="pune"],
+.mapRegion[data-region="vidarbha"] {
+  --tint: #e9f0fb;
+}
+.mapRegion path {
+  fill: var(--tint);
+  stroke: var(--white);
+  stroke-width: 0.8;
+  stroke-linejoin: round;
+  transition: fill 0.3s;
+}
+.mapRegion:hover path {
+  fill: #bcd2f5;
+}
+.mapRegion[data-active] path {
+  fill: var(--blue);
+}
+.mapSea {
+  font-size: 11px;
+  font-style: italic;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  fill: #9fb6d8;
+}
+.mapLabel {
+  pointer-events: none;
+}
+.mapLabel text {
+  font-family: inherit;
+  font-size: 13px;
+  font-weight: 700;
+  fill: var(--navy);
+  paint-order: stroke;
+}
+.mapLabel[data-active] text {
+  fill: var(--white);
+}
+/* the Konkan label sits in the sea (on white), so it stays dark/blue */
+.mapLabel[data-sea] text {
+  fill: var(--navy);
+}
+.mapLabel[data-sea][data-active] text {
+  fill: var(--blue);
+}
+.mapLabel line {
+  stroke: #9fb6d8;
+  stroke-width: 1;
+  stroke-dasharray: 2 2;
+}
+.mapLabel[data-active] line {
+  stroke: var(--blue);
+}
+.mapCity circle {
+  fill: var(--navy);
+  stroke: var(--white);
+  stroke-width: 1.5;
+}
+.mapLabel[data-active] .mapCity circle {
+  fill: var(--white);
+  stroke: var(--navy);
+}
+.mapCity rect {
+  fill: var(--white);
+  filter: drop-shadow(0 2px 4px rgb(13 51 109 / 0.25));
+}
+.mapLabel .mapCity text,
+.mapLabel[data-active] .mapCity text {
+  font-size: 11px;
+  font-weight: 600;
+  fill: var(--navy);
+}
+.mapCaption {
+  font-size: 0.8125rem;
+  color: var(--subtle);
+}
+.regionPanel {
+  display: grid;
+  gap: 10px;
+}
+.cities {
+  font-size: 0.9375rem;
+  font-weight: 600;
+  color: var(--blue);
+}
+.focus {
+  color: var(--muted);
+  font-size: 1.0625rem;
+}
+.regionCols {
+  display: grid;
+  gap: 32px;
+  margin-top: 24px;
+  padding-top: 28px;
+  border-top: 1px solid var(--line);
+}
+@media (min-width: 640px) {
+  .regionCols {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+.miniHead {
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--blue);
+  margin-bottom: 12px;
+}
+.roleList li {
+  position: relative;
+  padding: 6px 0 6px 20px;
+  border-bottom: 1px solid var(--line);
+  color: var(--ink);
+}
+.roleList li::before {
+  content: "›";
+  position: absolute;
+  left: 2px;
+  top: 4px;
+  font-weight: 700;
+  color: var(--blue);
+}
+.closingLine {
+  margin-top: clamp(56px, 7vw, 96px);
+  font-size: clamp(1.25rem, 1rem + 1vw, 1.75rem);
+  line-height: 1.35;
+  font-weight: 600;
+  letter-spacing: -0.015em;
+  color: var(--navy);
+  max-width: 44rem;
+}
+
+/* ---- 5. why SFJ + fanned cards (Engage "Why Attend") --------------------- */
+.whyHead {
+  display: grid;
+  gap: 32px;
+  align-items: end;
+  margin-bottom: clamp(40px, 5vw, 72px);
+}
+@media (min-width: 960px) {
+  .whyHead {
+    grid-template-columns: 1fr 1fr;
+    gap: 64px;
+  }
+}
+.whyHead .eyebrow {
+  margin-bottom: 16px;
+}
+.whyQuote p {
+  font-size: clamp(1.25rem, 1rem + 0.8vw, 1.625rem);
+  line-height: 1.4;
+  font-weight: 500;
+  letter-spacing: -0.01em;
+  color: var(--navy);
+}
+.whyQuote figcaption {
+  margin-top: 16px;
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--subtle);
+}
+.whyQuote figcaption::before {
+  content: "— ";
+}
+.fanWrap {
+  position: relative;
+  padding-block: 24px;
+}
+.fan {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 16px;
+}
+@media (min-width: 600px) {
+  .fan {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+@media (min-width: 900px) {
+  .fan {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+.fanCard {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  min-height: 220px;
+  padding: 24px;
+  border: 1px solid transparent;
+  border-radius: 22px;
+  rotate: calc(var(--rot) * 0.2);
+  box-shadow: 0 24px 48px -28px rgb(13 51 109 / 0.5);
+  transition: rotate 0.6s var(--ease), translate 0.6s var(--ease), scale 0.3s var(--ease), opacity 0.6s var(--ease);
+}
+.fanNum {
+  margin-bottom: auto;
+  padding-bottom: 28px;
+  font-size: 2.75rem;
+  line-height: 1;
+  font-weight: 600;
+  letter-spacing: -0.04em;
+  font-variant-numeric: tabular-nums;
+  color: var(--blue-300);
+}
+[data-tone="white"] .fanNum,
+[data-tone="tint"] .fanNum {
+  color: var(--blue);
+}
+[data-tone="blue"] .fanNum {
+  color: var(--white);
+}
+.fanTitle {
+  font-size: 1.25rem;
+  line-height: 1.2;
+  font-weight: 700;
+  letter-spacing: -0.015em;
+}
+.fanBody {
+  font-size: 0.9375rem;
+  line-height: 1.5;
+  opacity: 0.88;
+}
+@media (min-width: 1200px) {
+  .fanWrap {
+    padding-block: 56px 72px;
+  }
+  /* decorative watermark (CSS-only so it is not read as page text) */
+  .fanWrap::before {
+    content: "The value we bring";
+    position: absolute;
+    top: 0;
+    left: 50%;
+    translate: -50% 0;
+    white-space: nowrap;
+    font-size: clamp(5rem, 10vw, 10rem);
+    line-height: 1;
+    font-weight: 800;
+    letter-spacing: -0.05em;
+    color: #f1f4f9;
+    pointer-events: none;
+  }
+  .fan {
+    display: flex;
+    justify-content: center;
+  }
+  .fanCard {
+    flex-shrink: 0;
+    width: clamp(176px, 15vw, 214px);
+    min-height: 300px;
+    margin-left: -22px;
+    rotate: var(--rot);
+    translate: 0 var(--y);
+    transition-delay: calc(var(--i, 0) * 70ms);
+  }
+  .fanCard:first-child {
+    margin-left: 0;
+  }
+  .fanCard:hover {
+    z-index: 5;
+    rotate: 0deg;
+    translate: 0 -18px;
+    scale: 1.04;
+    transition-delay: 0s;
+  }
+}
+.root[data-js] .fan:not(:global(.is-visible)) .fanCard {
+  opacity: 0;
+  translate: 0 90px;
+  rotate: 0deg;
+}
+
+/* ---- 6. departments ------------------------------------------------------ */
+.chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 32px;
+}
+.chip {
+  min-height: 40px;
+  padding: 0 16px;
+  border: 1px solid var(--line-strong);
+  border-radius: 999px;
+  background: var(--white);
+  font-size: 0.875rem;
+  font-weight: 600;
+  color: var(--ink);
+  cursor: pointer;
+  transition: background 0.2s, color 0.2s, border-color 0.2s;
+}
+.chip:hover {
+  border-color: var(--navy);
+}
+.chip[aria-pressed="true"] {
+  background: var(--navy);
+  border-color: var(--navy);
+  color: var(--white);
+}
+.deptGrid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 16px;
+}
+@media (min-width: 720px) {
+  .deptGrid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+@media (min-width: 1140px) {
+  .deptGrid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+.deptCard {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 28px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: var(--white);
+  transition: translate 0.3s var(--ease), box-shadow 0.3s var(--ease), border-color 0.3s;
+}
+.deptCard[hidden] {
+  display: none;
+}
+.deptCard:hover {
+  translate: 0 -4px;
+  border-color: var(--blue-100);
+  box-shadow: 0 20px 40px -28px rgb(13 51 109 / 0.4);
+}
+.deptName {
+  font-size: 1.125rem;
+  line-height: 1.3;
+  font-weight: 700;
+  color: var(--navy);
+}
+.deptRoles {
+  font-size: 0.9375rem;
+  color: var(--muted);
+}
+.deptMeta {
+  margin-top: auto;
+  padding-top: 16px;
+  border-top: 1px solid var(--line);
+  display: grid;
+  gap: 10px;
+}
+.deptMeta dt {
+  font-size: 0.6875rem;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--subtle);
+}
+.deptMeta dd {
+  font-size: 0.9375rem;
+  color: var(--ink);
+}
+.certPath {
+  font-weight: 600;
+  color: var(--blue) !important;
+}
+.ctaBand {
+  margin-top: clamp(56px, 7vw, 96px);
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 28px;
+  padding: clamp(32px, 5vw, 64px);
+  border-radius: 28px;
+  background: var(--navy);
+  color: var(--white);
+}
+.ctaBand p {
+  font-size: clamp(1.375rem, 1rem + 1.4vw, 2.25rem);
+  line-height: 1.2;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+  max-width: 40rem;
+}
+@media (min-width: 900px) {
+  .ctaBand {
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+  }
+}
+
+/* ---- 7. employer matrix -------------------------------------------------- */
+.matrix {
+  margin-top: 24px;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 32px;
+}
+@media (min-width: 600px) {
+  .matrix {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+@media (min-width: 1024px) {
+  .matrix {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 24px;
+  }
+}
+.matrixCol {
+  padding-left: 20px;
+  border-left: 2px solid var(--blue-100);
+}
+.matrixCol li {
+  padding-block: 5px;
+  color: var(--ink);
+}
+
+/* ---- 8. migration + funding --------------------------------------------- */
+.twoCol {
+  display: grid;
+  gap: 24px;
+}
+@media (min-width: 960px) {
+  .twoCol {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+.panelDark,
+.panelLight {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+  padding: clamp(32px, 4.5vw, 56px);
+  border-radius: 28px;
+}
+.panelDark {
+  background: var(--navy);
+  color: rgb(255 255 255 / 0.86);
+}
+.panelDark .h2Sm {
+  color: var(--white);
+}
+.panelLight {
+  background: var(--white);
+  border: 1px solid var(--line);
+  color: var(--muted);
+}
+.panelLight .h2Sm {
+  color: var(--navy);
+}
+.bigStat {
+  font-size: clamp(4rem, 3rem + 4vw, 7rem);
+  line-height: 0.9;
+  font-weight: 700;
+  letter-spacing: -0.05em;
+  color: var(--blue-300);
+  margin-top: 12px;
+}
+.panelSource {
+  margin-top: auto;
+  padding-top: 16px;
+  font-size: 0.8125rem;
+  color: rgb(255 255 255 / 0.7);
+}
+.schemeList li {
+  padding: 12px 0;
+  border-bottom: 1px solid var(--line);
+  font-weight: 600;
+  color: var(--navy);
+}
+.disclaimer {
+  margin-top: auto;
+  padding: 16px 18px;
+  border-radius: 12px;
+  background: var(--tint);
+  border: 1px solid var(--line);
+  font-size: 0.875rem;
+  line-height: 1.55;
+  color: #364153;
+}
+
+/* ---- 9. meet / form (Engage "Register" block, slanted top) --------------- */
+.meet {
+  padding-block: calc(var(--section-y) + 40px) var(--section-y);
+  background: var(--navy-deep);
+  color: rgb(255 255 255 / 0.86);
+  clip-path: polygon(0 0, 100% 56px, 100% 100%, 0 100%);
+}
+.meet :focus-visible {
+  outline-color: var(--white);
+}
+.meetGrid {
+  display: grid;
+  gap: 48px;
+}
+@media (min-width: 1024px) {
+  .meetGrid {
+    grid-template-columns: 5fr 7fr;
+    gap: 64px;
+    align-items: start;
+  }
+}
+.meetIntro {
+  display: grid;
+  gap: 20px;
+}
+/* While the registration form is pending (FORM_ENABLED = false in content.ts):
+   one column, with the lead text beside the contact card on wider screens. */
+.meetGrid[data-solo] {
+  grid-template-columns: minmax(0, 1fr);
+}
+@media (min-width: 900px) {
+  .meetGrid[data-solo] .meetIntro {
+    grid-template-columns: minmax(0, 5fr) minmax(0, 6fr);
+    gap: 64px;
+    align-items: center;
+  }
+  .meetGrid[data-solo] .contactCard {
+    margin-top: 0;
+  }
+  .meetGrid[data-solo] .meetLead {
+    font-size: clamp(1.25rem, 1.8vw, 1.625rem);
+    line-height: 1.45;
+  }
+}
+.meetLead {
+  font-size: 1.125rem;
+  max-width: 30rem;
+}
+.contactCard {
+  margin-top: 16px;
+  display: grid;
+  gap: 20px;
+  padding: 28px;
+  border-radius: 20px;
+  border: 1px solid rgb(255 255 255 / 0.16);
+  background: rgb(255 255 255 / 0.05);
+}
+.contactWho {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+.avatar,
+.avatarFallback {
+  width: 64px;
+  height: 64px;
+  border-radius: 50%;
+  object-fit: cover;
+  flex-shrink: 0;
+}
+.avatarFallback {
+  display: grid;
+  place-items: center;
+  background: var(--white);
+  color: var(--navy);
+  font-weight: 700;
+}
+.contactName {
+  font-size: 1.25rem;
+  font-weight: 700;
+  color: var(--white);
+}
+.contactRole {
+  font-size: 0.9375rem;
+  color: var(--blue-300);
+}
+.contactLinks {
+  display: grid;
+  border-top: 1px solid rgb(255 255 255 / 0.14);
+}
+.contactLinks a {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 12px;
+  align-items: baseline;
+  padding: 14px 0;
+  border-bottom: 1px solid rgb(255 255 255 / 0.14);
+  color: var(--white);
+  font-weight: 600;
+  overflow-wrap: break-word;
+}
+.contactLinks a:hover {
+  color: var(--blue-300);
+}
+.contactKey {
+  min-width: 84px;
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: rgb(255 255 255 / 0.7);
+}
+.qr {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  font-size: 0.875rem;
+}
+.qr img {
+  width: 120px;
+  height: 120px;
+  padding: 8px;
+  border-radius: 12px;
+  background: var(--white);
+}
+.formCard {
+  padding: clamp(24px, 4vw, 48px);
+  border-radius: var(--radius-lg);
+  background: var(--white);
+  color: var(--text);
+}
+.formCard :focus-visible {
+  outline-color: var(--blue);
+}
+.form {
+  display: grid;
+  gap: 24px;
+}
+.formNote {
+  font-size: 0.875rem;
+  color: var(--subtle);
+}
+.formGrid {
+  display: grid;
+  gap: 20px;
+}
+@media (min-width: 640px) {
+  .formGrid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+.field {
+  display: grid;
+  gap: 8px;
+}
+.field label,
+.fieldset legend {
+  font-size: 0.875rem;
+  font-weight: 600;
+  color: var(--ink);
+}
+.optional {
+  font-weight: 400;
+  color: var(--subtle);
+}
+.field input,
+.field select,
+.field textarea {
+  width: 100%;
+  min-height: 48px;
+  padding: 12px 14px;
+  border: 1px solid var(--line-strong);
+  border-radius: 10px;
+  background: var(--white);
+  font-size: 1rem;
+  line-height: 1.4;
+  color: var(--ink);
+  transition: border-color 0.2s, box-shadow 0.2s;
+}
+.field textarea {
+  resize: vertical;
+}
+.field input:focus,
+.field select:focus,
+.field textarea:focus {
+  outline: none;
+  border-color: var(--blue);
+  box-shadow: 0 0 0 3px rgb(21 93 252 / 0.25);
+}
+.field input:user-invalid,
+.field select:user-invalid {
+  border-color: #c10007;
+}
+.fieldset {
+  border: 0;
+  display: grid;
+  gap: 12px;
+}
+.checkGroup {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.checkChip {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 44px;
+  padding: 0 16px;
+  border: 1px solid var(--line-strong);
+  border-radius: 999px;
+  font-size: 0.9375rem;
+  font-weight: 500;
+  cursor: pointer;
+  transition: background 0.2s, border-color 0.2s;
+}
+.checkChip:has(input:checked) {
+  background: var(--blue-50);
+  border-color: var(--blue);
+  color: var(--navy);
+}
+.checkChip:has(input:focus-visible) {
+  outline: 3px solid var(--blue);
+  outline-offset: 2px;
+}
+.checkChip input,
+.consent input {
+  width: 18px;
+  height: 18px;
+  accent-color: var(--blue);
+  flex-shrink: 0;
+}
+.consent {
+  display: flex;
+  gap: 12px;
+  align-items: flex-start;
+  font-size: 0.875rem;
+  line-height: 1.55;
+  color: var(--muted);
+}
+.consent input {
+  margin-top: 2px;
+}
+.consent a {
+  color: var(--blue);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.hp {
+  position: absolute;
+  left: -9999px;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+}
+.formError {
+  padding: 12px 16px;
+  border-radius: 10px;
+  background: #fef2f2;
+  color: #9f0712;
+  font-size: 0.9375rem;
+}
+.formDone {
+  display: grid;
+  gap: 12px;
+  padding-block: 32px;
+  color: var(--muted);
+}
+.formDoneTitle {
+  font-size: 1.75rem;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  color: var(--navy);
+}
+
+/* ---- 10. location (Engage pattern) -------------------------------------- */
+.location {
+  padding-block: clamp(64px, 8vw, 112px);
+}
+.locGrid {
+  display: grid;
+  gap: 16px;
+}
+@media (min-width: 768px) {
+  .locGrid {
+    grid-template-columns: 180px minmax(0, 1fr);
+    gap: 32px;
+  }
+}
+.locLabel {
+  padding-top: 10px;
+  font-size: 0.875rem;
+  font-weight: 600;
+  color: var(--subtle);
+}
+.locMain {
+  display: grid;
+  gap: 28px;
+}
+.locVenue {
+  font-size: clamp(2rem, 1.3rem + 2.4vw, 3.5rem);
+  line-height: 1.05;
+  font-weight: 700;
+  letter-spacing: -0.03em;
+  color: var(--navy);
+}
+.locMeta {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 24px;
+  padding-top: 24px;
+  border-top: 1px solid var(--line);
+}
+@media (min-width: 640px) {
+  .locMeta {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+.locMeta dt {
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--subtle);
+  margin-bottom: 6px;
+}
+.locMeta dd {
+  font-size: 1.125rem;
+  font-weight: 600;
+  line-height: 1.35;
+  color: var(--navy);
+}
+.stallNo {
+  font-size: 2rem !important;
+  line-height: 1 !important;
+  color: var(--blue) !important;
+}
+.infoLinks {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px 28px;
+}
+
+/* ---- 11. footer ---------------------------------------------------------- */
+.footer {
+  border-top: 1px solid var(--line-strong);
+  padding-block: 56px 32px;
+  color: var(--ink);
+  font-size: 0.875rem;
+}
+.footerGrid {
+  display: grid;
+  gap: 40px 32px;
+  grid-template-columns: minmax(0, 1fr);
+}
+@media (min-width: 640px) {
+  .footerGrid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+@media (min-width: 1100px) {
+  .footerGrid {
+    grid-template-columns: 1.2fr 1fr 1.4fr 1fr 0.9fr 1.4fr;
+  }
+}
+.footerBrand {
+  display: grid;
+  gap: 14px;
+  align-content: start;
+}
+.footerLogoRow {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.footerLogo {
+  width: 40px;
+  height: 40px;
+}
+.footerName {
+  font-weight: 700;
+  line-height: 1.2;
+}
+.footerSmall {
+  display: block;
+  font-size: 0.8125rem;
+  color: var(--muted);
+}
+.footerHead {
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  padding-bottom: 12px;
+  margin-bottom: 14px;
+  border-bottom: 1px solid var(--line-strong);
+}
+.footerList {
+  display: grid;
+  gap: 12px;
+  margin-bottom: 24px;
+}
+.footerList a:hover .footerLinkTitle,
+.footerList a:hover {
+  color: var(--blue);
+}
+.footerLinkTitle {
+  display: block;
+  font-weight: 600;
+}
+.footerSocial {
+  display: flex;
+  gap: 16px;
+}
+.footerSocial a {
+  font-weight: 600;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.footerAddress {
+  font-style: normal;
+  display: grid;
+  gap: 8px;
+  padding: 14px;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  font-size: 0.8125rem;
+  color: var(--muted);
+}
+.footerAddress strong {
+  color: var(--ink);
+}
+.footerAddress a:hover {
+  color: var(--blue);
+}
+/* sources & disclaimers line at the end of the page (no page footer) */
+.sourcesBlock {
+  padding-bottom: 48px;
+}
+.sourcesLine {
+  margin-top: 40px;
+  padding-top: 24px;
+  border-top: 1px solid var(--line-strong);
+  font-size: 0.8125rem;
+  line-height: 1.6;
+  color: var(--muted);
+}
+.footerBottom {
+  margin-top: 24px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16px;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 0.8125rem;
+  color: var(--muted);
+}
+.footerBottom ul {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 24px;
+}
+.footerBottom a:hover {
+  color: var(--ink);
+}
+
+
+/* ==========================================================================
+   Additions: info strip · ECAP stepper · topic rows · optional sections
+   ========================================================================== */
+
+/* ---- 1b. event info strip ----------------------------------------------- */
+.infoStrip {
+  border-bottom: 1px solid var(--line);
+  padding-block: 28px;
+}
+.infoBar {
+  display: grid;
+  gap: 20px;
+}
+@media (min-width: 1100px) {
+  .infoBar {
+    grid-template-columns: 1fr auto;
+    align-items: center;
+    gap: 40px;
+  }
+}
+.infoGrid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 20px 0;
+}
+.infoGrid > div {
+  padding-right: 16px;
+}
+.infoGrid dt {
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--subtle);
+  margin-bottom: 6px;
+}
+.infoGrid dd {
+  font-size: 1.0625rem;
+  font-weight: 600;
+  line-height: 1.35;
+  color: var(--navy);
+}
+.infoGrid .stallNo {
+  font-size: 1.75rem !important;
+}
+@media (min-width: 900px) {
+  .infoGrid {
+    grid-template-columns: repeat(4, auto);
+    justify-content: start;
+  }
+  .infoGrid > div {
+    padding-inline: 28px;
+    border-left: 1px solid var(--line);
+  }
+  .infoGrid > div:first-child {
+    padding-left: 0;
+    border-left: 0;
+  }
+}
+
+/* ---- 3a. ECAP stepper (horizontal, vertical on mobile) ------------------- */
+.stepper {
+  margin-bottom: 32px;
+}
+@media (min-width: 960px) {
+  .stepper {
+    position: sticky;
+    top: 64px;
+    z-index: 6;
+    margin-bottom: 16px;
+    padding-block: 14px;
+    background: rgb(255 255 255 / 0.96);
+    backdrop-filter: blur(8px);
+    border-bottom: 1px solid var(--line);
+  }
+}
+.ecap {
+  display: flex;
+  flex-direction: column;
+}
+.ecapStep {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+}
+.ecapBtn {
+  order: 1;
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  padding: 4px 8px 4px 4px;
+  border: 0;
+  border-radius: 999px;
+  background: none;
+  cursor: pointer;
+  text-align: left;
+}
+.ecapNum {
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  border: 2px solid var(--line-strong);
+  background: var(--white);
+  color: var(--navy);
+  font-size: 1rem;
+  font-weight: 700;
+  transition: background 0.3s, border-color 0.3s, color 0.3s, box-shadow 0.3s;
+}
+.ecapName {
+  font-size: 1.0625rem;
+  font-weight: 600;
+  color: var(--muted);
+  transition: color 0.3s;
+}
+.ecapBtn:hover .ecapName {
+  color: var(--blue);
+}
+.ecapStep[data-state="done"] .ecapNum {
+  background: var(--navy);
+  border-color: var(--navy);
+  color: var(--white);
+}
+.ecapStep[data-state="active"] .ecapNum {
+  background: var(--grad);
+  border-color: transparent;
+  color: var(--white);
+  box-shadow: 0 0 0 5px var(--blue-100);
+}
+.ecapStep[data-state="active"] .ecapName,
+.ecapStep[data-state="done"] .ecapName {
+  color: var(--navy);
+}
+/* connector line */
+.ecapStep:not(:last-child)::after {
+  content: "";
+  order: 2;
+  width: 2px;
+  height: 28px;
+  margin: 4px 0 0 23px;
+  background: var(--blue);
+  transform-origin: top;
+  transition: transform 0.6s var(--ease);
+  transition-delay: calc(var(--i, 0) * 0.25s + 0.2s);
+}
+/* arrowhead */
+.ecapStep:not(:last-child)::before {
+  content: "";
+  order: 3;
+  width: 10px;
+  height: 10px;
+  margin: -9px 0 6px 19px;
+  border-right: 2px solid var(--blue);
+  border-bottom: 2px solid var(--blue);
+  transform: rotate(45deg);
+  transition: opacity 0.3s;
+  transition-delay: calc(var(--i, 0) * 0.25s + 0.7s);
+}
+@media (min-width: 960px) {
+  .ecap {
+    flex-direction: row;
+    align-items: center;
+  }
+  .ecapStep {
+    flex: 1;
+    flex-direction: row;
+    align-items: center;
+  }
+  .ecapStep:last-child {
+    flex: 0 0 auto;
+  }
+  .ecapStep:not(:last-child)::after {
+    flex: 1;
+    width: auto;
+    height: 2px;
+    margin: 0 4px 0 12px;
+    transform-origin: left;
+  }
+  .ecapStep:not(:last-child)::before {
+    margin: 0 16px 0 -12px;
+    transform: rotate(-45deg);
+  }
+}
+.root[data-js] .ecap:not(:global(.is-visible)) .ecapStep::after {
+  transform: scaleY(0);
+}
+@media (min-width: 960px) {
+  .root[data-js] .ecap:not(:global(.is-visible)) .ecapStep::after {
+    transform: scaleX(0);
+  }
+}
+.root[data-js] .ecap:not(:global(.is-visible)) .ecapStep::before {
+  opacity: 0;
+}
+
+/* optional photo behind an ECAP panel */
+.stackImg {
+  object-fit: cover;
+  z-index: 0;
+}
+.stackMedia[data-has-image]::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  /* navy fade behind the label + chips only; the upper photo stays clear */
+  background: linear-gradient(0deg, rgb(10 39 82 / 0.9) 0%, rgb(10 39 82 / 0.6) 30%, rgb(10 39 82 / 0) 62%);
+}
+.stackPanel > .stackPanelLabel,
+.stackPanel > .stackChips {
+  position: relative;
+  z-index: 1;
+}
+.stackNum {
+  z-index: 0; /* behind the photo frame (which comes later in the markup) */
+}
+
+/* ---- 4b. optional "why visit" block ------------------------------------- */
+.whyVisit {
+  display: grid;
+  gap: 40px;
+  align-items: start;
+}
+@media (min-width: 960px) {
+  .whyVisit {
+    grid-template-columns: 5fr 7fr;
+    gap: 64px;
+  }
+}
+.whyVisitMedia {
+  position: relative;
+  aspect-ratio: 4 / 3;
+  border-radius: 24px;
+  overflow: hidden;
+  background: var(--navy);
+}
+.whyVisitFallback {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  gap: 8px;
+  padding: 32px;
+  color: var(--white);
+}
+.whyVisitFallback span:first-child {
+  font-size: clamp(3rem, 2rem + 4vw, 6rem);
+  line-height: 1;
+  font-weight: 800;
+  letter-spacing: -0.05em;
+}
+.whyVisitFallback span:last-child {
+  font-weight: 600;
+  color: var(--blue-300);
+}
+.whyVisitText {
+  display: grid;
+  gap: 40px;
+}
+.whyVisitHead {
+  margin-bottom: 12px;
+  font-size: clamp(1.75rem, 1.2rem + 1.6vw, 2.5rem);
+  line-height: 1.1;
+  font-weight: 700;
+  letter-spacing: -0.03em;
+  color: var(--navy);
+}
+.whyVisitText p {
+  font-size: 1.0625rem;
+  color: var(--muted);
+  max-width: 36rem;
+}
+
+/* ---- 8b. optional testimonials ------------------------------------------ */
+.testiTrack {
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: min(86%, 440px);
+  gap: 20px;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  padding-bottom: 16px;
+}
+.testiCard {
+  scroll-snap-align: start;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 32px;
+  min-height: 320px;
+  padding: 32px;
+  border: 1px solid transparent;
+  border-radius: 24px;
+}
+.testiCard[data-tone="navy"] {
+  background: var(--navy);
+  color: var(--white);
+}
+.testiCard[data-tone="ink"] {
+  background: var(--ink);
+  color: var(--white);
+}
+.testiCard[data-tone="tint"] {
+  background: var(--blue-50);
+  color: var(--navy);
+  border-color: var(--blue-100);
+}
+.testiCard blockquote p {
+  font-size: 1.25rem;
+  line-height: 1.45;
+  font-weight: 500;
+}
+.testiWho {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+.testiWho p {
+  display: grid;
+}
+.testiWho span {
+  font-size: 0.875rem;
+  opacity: 0.85;
+}
+
+/* ---- 9a. meet heading + topic rows (Engage "pass" rows) ------------------ */
+.meetHead {
+  display: grid;
+  gap: 16px;
+  justify-items: center;
+  max-width: 900px;
+  margin: 0 auto clamp(48px, 6vw, 80px);
+  text-align: center;
+}
+.topicsLead {
+  padding-bottom: 16px;
+  border-bottom: 1px solid rgb(255 255 255 / 0.16);
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--blue-300);
+}
+.topics {
+  display: grid;
+  margin-bottom: clamp(64px, 8vw, 112px);
+}
+.topicRow {
+  display: grid;
+  gap: 12px;
+  align-items: center;
+  padding: 28px 0;
+  border-bottom: 1px solid rgb(255 255 255 / 0.16);
+}
+.topicTitle {
+  font-size: clamp(1.25rem, 1rem + 0.8vw, 1.75rem);
+  line-height: 1.15;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  color: var(--blue-300);
+}
+.topicShape {
+  display: none;
+}
+.topicBody {
+  max-width: 34rem;
+  font-size: 0.9375rem;
+  color: rgb(255 255 255 / 0.82);
+}
+.topicBtn {
+  justify-self: start;
+  display: inline-flex; /* also a link (mailto) while the form is pending */
+  align-items: center;
+  text-decoration: none;
+  min-height: 44px;
+  padding: 0 18px;
+  border: 1px solid rgb(255 255 255 / 0.4);
+  border-radius: 10px;
+  background: transparent;
+  color: var(--white);
+  font-size: 0.9375rem;
+  font-weight: 600;
+  white-space: nowrap;
+  cursor: pointer;
+  transition: background 0.2s, color 0.2s, border-color 0.2s;
+}
+.topicBtn:hover,
+.topicBtn[aria-pressed="true"] {
+  background: var(--white);
+  border-color: var(--white);
+  color: var(--navy);
+}
+@media (min-width: 900px) {
+  .topicRow {
+    grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.7fr) minmax(0, 1.5fr) auto;
+    gap: 32px;
+  }
+  .topicShape {
+    display: grid;
+    place-items: center start;
+    height: 64px;
+    padding-left: 30%;
+    background: var(--grad);
+    clip-path: polygon(22% 0, 100% 0, 78% 100%, 0 100%);
+    font-size: 1.25rem;
+    font-weight: 700;
+    color: var(--white);
+  }
+  .topicBtn {
+    justify-self: end;
+  }
+}
+
+/* ---- optional photo floating cards (keep last so they win) --------------- */
+/* Photo cards: 4:3, the photo fills the whole card under a 5% navy overlay,
+   and the card's text sits on the photo at the bottom. The text is white with
+   a soft shadow, so it stays readable on light parts of a photo without a
+   heavier overlay. Text sizes follow the card's width (cqi), so a card reads
+   the same whether it is 236px on desktop or 400px on a tablet. The size
+   container is the card's list item (same width as the card): an element
+   can't measure itself, so the card's own padding needs its parent. */
+.floatCards > li {
+  container-type: inline-size;
+}
+.floatCard[data-photo] {
+  position: relative;
+  aspect-ratio: 4 / 3;
+  height: auto;
+  min-height: 0;
+  align-content: end;
+  gap: 2cqi;
+  padding: 7cqi; /* same inset from the left and bottom edges on every card */
+  overflow: hidden;
+  border-color: transparent;
+  background: var(--navy); /* while the photo loads */
+  color: var(--white);
+  /* a tight edge shadow keeps letters crisp on bright spots; the soft wide one
+     darkens the area just behind the text */
+  text-shadow: 0 0 2px rgb(0 0 0 / 0.5), 0 1px 3px rgb(0 0 0 / 0.5), 0 2px 18px rgb(0 0 0 / 0.55);
+}
+.floatMedia {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+}
+.floatMedia img {
+  object-fit: cover;
+}
+/* the 5% overlay */
+.floatMedia::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: rgb(10 39 82 / 0.05);
+}
+.floatCard[data-photo] > span {
+  position: relative;
+  z-index: 1;
+  text-wrap: balance; /* even line lengths, no single word left on a line */
+}
+/* One text system on every photo card, three levels at fixed sizes:
+   1. label    "CREDENTIAL", "CERTIFICATION PATH"…
+   2. headline the card's main line: its big figure ("50-hour", "DPDP Act,
+               2023") or, on cards without one, its title ("AWS Authorized
+               Training Partner")
+   3. support  the title under a big figure ("two-track FDP over 8 weeks")
+   So every card's main line has the same size and weight. */
+.floatCard[data-photo] .floatKicker {
+  font-size: max(10px, 3.6cqi);
+  line-height: 1.2;
+  letter-spacing: 0.14em;
+  opacity: 1;
+}
+.floatCard[data-photo] .floatBig,
+.floatCard[data-photo] .floatKicker + .floatTitle {
+  font-size: 7.2cqi;
+  line-height: 1.15;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+}
+.floatCard[data-photo] .floatBig + .floatTitle {
+  font-size: max(13px, 4.9cqi);
+  line-height: 1.3;
+  font-weight: 600;
+  letter-spacing: 0;
+  margin-top: -0.6cqi; /* supporting line sits a little closer to its headline */
+}
+
+/* ---- scroll reveal: GSAP ScrollTrigger in components/Enhancements.tsx -------- */
+
+/* ---- reduced motion ------------------------------------------------------ */
+@media (prefers-reduced-motion: reduce) {
+  .root *,
+  .root *::before,
+  .root *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+  .deptCard:hover,
+  .fanCard:hover,
+  .floatCard:hover {
+    translate: none;
+    scale: none;
+  }
+}

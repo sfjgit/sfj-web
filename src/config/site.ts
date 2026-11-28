@@ -113,6 +113,7 @@ export const PUBLIC_ROUTES = [
   "/services/institutional-skilling",
   "/services/taas",
   "/initiatives/faculty-development",
+  "/events",
   "/privacy-policy",
   "/refund-policy",
   "/terms-and-conditions",

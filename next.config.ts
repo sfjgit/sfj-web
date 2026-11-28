@@ -76,6 +76,13 @@ const nextConfig: NextConfig = {
         destination: "/about",
         permanent: true,
       },
+      // The event page lives at /events. This old URL may already be printed
+      // or shared (QR code, booklet, calendar invites), so send it there.
+      {
+        source: "/events/mhes-2026",
+        destination: "/events",
+        permanent: true,
+      },
       // The KaaS page moved from /services/corporate-it-training-programs to
       // /services/kaas. The old URL was indexed and is linked from outside, so
       // it 301s rather than 404s. Legacy sources point straight at the new
