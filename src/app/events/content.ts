@@ -20,7 +20,7 @@ export const EVENT_START_ISO = "2026-12-02T09:00:00+05:30";
 export const EVENT_END_ISO = "2026-12-03T18:00:00+05:30";
 
 export const ICS_HREF = `${ASSET_BASE}/sfj-mhes-2026.ics`;
-export const QR_SRC = `${ASSET_BASE}/qr-mhes-2026.svg`;
+export const QR_SRC = `${ASSET_BASE}/qr-mhes-updated-2026.png`;
 export const HERO_SRC = `${ASSET_BASE}/Submit2026.jpg`; // 2752×1536 panel-discussion photo (landscape)
 /** Summit logo, transparent background (cropped from "Maharashtra Higher Education Summit 2026 - BGR.png"). 521×359 */
 export const SUMMIT_LOGO_SRC = `${ASSET_BASE}/mhes-2026-summit-logo.png`;
