@@ -24,7 +24,7 @@ export const QR_SRC = `${ASSET_BASE}/qr-mhes-2026.svg`;
 export const HERO_SRC = `${ASSET_BASE}/Submit2026.jpg`; // 2752×1536 panel-discussion photo (landscape)
 /** Summit logo, transparent background (cropped from "Maharashtra Higher Education Summit 2026 - BGR.png"). 521×359 */
 export const SUMMIT_LOGO_SRC = `${ASSET_BASE}/mhes-2026-summit-logo.png`;
-export const OG_IMAGE =`${ASSET_BASE}/og-mhes-2026.jpg`; // 1200×630
+export const OG_IMAGE = `${ASSET_BASE}/og-mhes-2026.jpg`; // 1200×630
 /** Set to e.g. `${ASSET_BASE}/nitin-sapre.jpg` once the headshot is added. */
 export const CONTACT_PHOTO: string | null = null;
 
@@ -71,7 +71,9 @@ export const CONTACT = {
   phoneTel: "+919820026044",
   whatsapp:
     "https://wa.me/919820026044?text=" +
-    encodeURIComponent("Hello Nitin, I'd like to meet the SFJ team at Stall 30, MHES 2026."),
+    encodeURIComponent(
+      "Hello Nitin, I'd like to meet the SFJ team at Stall 30, MHES 2026.",
+    ),
   web: "www.sfjbs.com",
 };
 
@@ -118,9 +120,18 @@ export const WHAT_WE_DO = [
 ];
 
 export const VALUE = [
-  { title: "NEP & NAAC Ready", body: "Curriculum and faculty evidence aligned to accreditation." },
-  { title: "Stronger Placements", body: "Certified, experienced graduates who are employment-ready." },
-  { title: "Future-Ready Faculty", body: "Faculty equipped to teach and use AI in every discipline." },
+  {
+    title: "NEP & NAAC Ready",
+    body: "Curriculum and faculty evidence aligned to accreditation.",
+  },
+  {
+    title: "Stronger Placements",
+    body: "Certified, experienced graduates who are employment-ready.",
+  },
+  {
+    title: "Future-Ready Faculty",
+    body: "Faculty equipped to teach and use AI in every discipline.",
+  },
   {
     title: "Funding Facilitation",
     body: "Proposal support for AICTE ATAL, UGC Malaviya Mission, PM-USHA and CSR.",
@@ -138,7 +149,12 @@ export const VALUE = [
 export const ECAP = ["Educate", "Certify", "Apprenticeship", "Placement"];
 
 /** Scrolling strip under the hero (booklet facts only). */
-export const TICKER = ["2–3 Dec 2026", "Hotel Sahara Star, Mumbai", "Stall 30", "MHES 2026"];
+export const TICKER = [
+  "2–3 Dec 2026",
+  "Hotel Sahara Star, Mumbai",
+  "Stall 30",
+  "MHES 2026",
+];
 
 /**
  * Floating cards around "Who We Are". Booklet facts only.
@@ -250,7 +266,15 @@ export const ECAP_CARDS: {
     title: "Global Certifications",
     body: "AWS, Microsoft and Oracle credentials employers recognise.",
     panelLabel: "Certification paths",
-    chips: ["AWS ML Engineer", "AWS AI Practitioner", "AWS SAA", "Azure AI-102", "AI-900", "PL-300", "OCI AI Foundations"],
+    chips: [
+      "AWS ML Engineer",
+      "AWS AI Practitioner",
+      "AWS SAA",
+      "Azure AI-102",
+      "AI-900",
+      "PL-300",
+      "OCI AI Foundations",
+    ],
     tone: "blue",
     cta: { label: "Book a meeting", href: "#meet" },
     image: `${ASSET_BASE}/ecap/certify.jpg`,
@@ -272,17 +296,17 @@ export const ECAP_CARDS: {
     cta: { label: "Book a meeting", href: "#meet" },
     image: `${ASSET_BASE}/ecap/apprenticeship.jpg`,
   },
-  {
-    step: "Placement",
-    title: "Stronger Placements",
-    body: "Certified, experienced graduates who are employment-ready.",
-    panelLabel: "Industry × region employer map",
-    chips: ["100 employers", "Twenty industries", "Five regions"],
-    tone: "tint",
-    cta: { label: "Explore the employer map", href: "#employers" },
-    image: `${ASSET_BASE}/ecap/placement.jpg`,
-    imagePosition: "100% 0%", // keeps the man on the right fully in the frame
-  },
+  // {
+  //   step: "Placement",
+  //   title: "Stronger Placements",
+  //   body: "Certified, experienced graduates who are employment-ready.",
+  //   panelLabel: "Industry × region employer map",
+  //   chips: ["100 employers", "Twenty industries", "Five regions"],
+  //   tone: "tint",
+  //   cta: { label: "Explore the employer map", href: "#employers" },
+  //   image: `${ASSET_BASE}/ecap/placement.jpg`,
+  //   imagePosition: "100% 0%", // keeps the man on the right fully in the frame
+  // },
 ];
 
 /**
@@ -403,19 +427,43 @@ export const REGIONS: Region[] = [
     industries: [
       {
         name: "Financial Services",
-        employers: ["HDFC Bank", "ICICI Bank", "State Bank of India", "Kotak Mahindra Bank", "Axis Bank"],
+        employers: [
+          "HDFC Bank",
+          "ICICI Bank",
+          "State Bank of India",
+          "Kotak Mahindra Bank",
+          "Axis Bank",
+        ],
       },
       {
         name: "High Tech · Data Centres",
-        employers: ["AWS (Navi Mumbai)", "Colt DCS–RMZ", "Yotta", "CtrlS", "STT GDC"],
+        employers: [
+          "AWS (Navi Mumbai)",
+          "Colt DCS–RMZ",
+          "Yotta",
+          "CtrlS",
+          "STT GDC",
+        ],
       },
       {
         name: "Media, Sports & Entertainment",
-        employers: ["JioStar", "Zee Entertainment", "Sony Pictures Networks", "Yash Raj Films", "Netflix India"],
+        employers: [
+          "JioStar",
+          "Zee Entertainment",
+          "Sony Pictures Networks",
+          "Yash Raj Films",
+          "Netflix India",
+        ],
       },
       {
         name: "Travel & Transportation",
-        employers: ["JNPA", "Vadhavan Port (VPPL)", "DP World", "Adani Airports", "Air India"],
+        employers: [
+          "JNPA",
+          "Vadhavan Port (VPPL)",
+          "DP World",
+          "Adani Airports",
+          "Air India",
+        ],
       },
     ],
   },
@@ -425,16 +473,33 @@ export const REGIONS: Region[] = [
     cities: "Pune · Hinjewadi · Kharadi · Chakan",
     focus: "Global capability centres · IT services · ER&D",
     employers: "Accenture GCC · Citi · Eaton · 500+ global capability centres",
-    roles: ["Cloud & DevOps engineer", "Data analyst", "AI/ML associate", "Full-stack developer"],
+    roles: [
+      "Cloud & DevOps engineer",
+      "Data analyst",
+      "AI/ML associate",
+      "Full-stack developer",
+    ],
     matrixCities: "Pune · Chakan · Hinjewadi · Kharadi",
     industries: [
       {
         name: "Automotive",
-        employers: ["Tata Motors", "Bajaj Auto", "Mercedes-Benz India", "Mahindra & Mahindra", "Force Motors"],
+        employers: [
+          "Tata Motors",
+          "Bajaj Auto",
+          "Mercedes-Benz India",
+          "Mahindra & Mahindra",
+          "Force Motors",
+        ],
       },
       {
         name: "Industrial Manufacturing",
-        employers: ["Thermax", "Cummins India", "Kirloskar", "Bharat Forge", "Forbes Marshall"],
+        employers: [
+          "Thermax",
+          "Cummins India",
+          "Kirloskar",
+          "Bharat Forge",
+          "Forbes Marshall",
+        ],
       },
       {
         name: "Professional Services · GCCs",
@@ -469,7 +534,13 @@ export const REGIONS: Region[] = [
     industries: [
       {
         name: "Automotive",
-        employers: ["Mahindra & Mahindra", "Bosch", "CEAT", "Gabriel India", "Eaton (valves)"],
+        employers: [
+          "Mahindra & Mahindra",
+          "Bosch",
+          "CEAT",
+          "Gabriel India",
+          "Eaton (valves)",
+        ],
       },
       {
         name: "Industrial Manufacturing",
@@ -477,7 +548,13 @@ export const REGIONS: Region[] = [
       },
       {
         name: "Agribusiness & Consumer",
-        employers: ["Sula Vineyards", "Sahyadri Farms", "GSK", "Hindustan Unilever", "Hindustan Coca-Cola"],
+        employers: [
+          "Sula Vineyards",
+          "Sahyadri Farms",
+          "GSK",
+          "Hindustan Unilever",
+          "Hindustan Coca-Cola",
+        ],
       },
       {
         name: "Aerospace, Defence & High Tech",
@@ -508,19 +585,43 @@ export const REGIONS: Region[] = [
     industries: [
       {
         name: "Automotive · EV",
-        employers: ["Bajaj Auto", "Skoda Auto VW India", "Toyota Kirloskar", "JSW Green Mobility", "Ather Energy"],
+        employers: [
+          "Bajaj Auto",
+          "Skoda Auto VW India",
+          "Toyota Kirloskar",
+          "JSW Green Mobility",
+          "Ather Energy",
+        ],
       },
       {
         name: "Industrial · Auto Components",
-        employers: ["Endurance Technologies", "Varroc", "Siemens", "Endress+Hauser", "Goodyear"],
+        employers: [
+          "Endurance Technologies",
+          "Varroc",
+          "Siemens",
+          "Endress+Hauser",
+          "Goodyear",
+        ],
       },
       {
         name: "Life Sciences",
-        employers: ["Wockhardt", "Lupin", "Glenmark", "Ajanta Pharma", "Piramal Pharma"],
+        employers: [
+          "Wockhardt",
+          "Lupin",
+          "Glenmark",
+          "Ajanta Pharma",
+          "Piramal Pharma",
+        ],
       },
       {
         name: "Chemicals & Consumer Products",
-        employers: ["Lubrizol", "Carlsberg", "Colgate-Palmolive", "Can-Pack", "Cosmo Films"],
+        employers: [
+          "Lubrizol",
+          "Carlsberg",
+          "Colgate-Palmolive",
+          "Can-Pack",
+          "Cosmo Films",
+        ],
       },
     ],
   },
@@ -529,7 +630,8 @@ export const REGIONS: Region[] = [
     name: "Nagpur & Vidarbha",
     cities: "Nagpur · MIHAN SEZ",
     focus: "IT services · Business process services · AI",
-    employers: "TCS · Infosys · HCLTech · Tech Mahindra · Hexaware · GlobalLogic",
+    employers:
+      "TCS · Infosys · HCLTech · Tech Mahindra · Hexaware · GlobalLogic",
     roles: [
       "Application developer",
       "Cloud support engineer",
@@ -554,7 +656,13 @@ export const REGIONS: Region[] = [
       },
       {
         name: "Mining & Mill Products",
-        employers: ["Lloyds Metals", "Tata Steel (planned)", "Western Coalfields", "MOIL", "UltraTech Cement"],
+        employers: [
+          "Lloyds Metals",
+          "Tata Steel (planned)",
+          "Western Coalfields",
+          "MOIL",
+          "UltraTech Cement",
+        ],
       },
       {
         name: "Utilities & Energy",
@@ -603,7 +711,8 @@ export const DEPARTMENTS: {
   },
   {
     name: "Electronics · E&TC · Electrical",
-    roles: "GPU infrastructure ops · ADAS vision · Battery analytics · Chip yield",
+    roles:
+      "GPU infrastructure ops · ADAS vision · Battery analytics · Chip yield",
     regions: "Mumbai · Pune · Nashik · Marathwada",
     path: "AWS ML Engineer · AWS SAA",
     tags: ["engineering"],
@@ -638,7 +747,8 @@ export const DEPARTMENTS: {
   },
   {
     name: "Agriculture · Horticulture · Agri-Business",
-    roles: "Precision-agri & drone analyst · Agri-AI advisory · Agri supply chain",
+    roles:
+      "Precision-agri & drone analyst · Agri-AI advisory · Agri supply chain",
     regions: "Nashik · Marathwada · Vidarbha",
     path: "AWS AI Practitioner",
     tags: ["agriculture"],
@@ -746,7 +856,15 @@ export const FUNDING = {
 /* ------------------------------------------------------------------ */
 
 export const FORM_OPTIONS = {
-  designations: ["VC", "Registrar", "Dean", "Principal", "TPO", "Faculty", "Other"],
+  designations: [
+    "VC",
+    "Registrar",
+    "Dean",
+    "Principal",
+    "TPO",
+    "Faculty",
+    "Other",
+  ],
   days: ["Wed, 2 Dec 2026", "Thu, 3 Dec 2026"],
   /** Align with the official stall hours before go-live. */
   slots: [
