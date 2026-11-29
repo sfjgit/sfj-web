@@ -367,7 +367,9 @@ export default function AnnouncementTicker({
           </span>
         )}
 
-        <span className="font-medium text-white">
+        <span
+          className={`text-white ${isHero ? "font-semibold tracking-tight" : "font-medium"}`}
+        >
           {renderEmphasis(a.title)}
         </span>
 
@@ -397,11 +399,14 @@ export default function AnnouncementTicker({
     return (
       <div
         key={key}
-        className={
+        className={`${
           MARQUEE_ENABLED
-            ? "flex shrink-0 items-center whitespace-nowrap text-sm"
-            : "flex min-w-0 items-center whitespace-nowrap text-sm"
-        }
+            ? "flex shrink-0 items-center whitespace-nowrap"
+            : "flex min-w-0 items-center whitespace-nowrap"
+        } ${
+          // hero: same size as the "Teams we've trained at:" label below it
+          isHero ? "text-base sm:text-lg md:text-xl" : "text-sm"
+        }`}
       >
         {a.link ? (
           <a
@@ -454,7 +459,7 @@ export default function AnnouncementTicker({
         <div
           className={`mx-auto flex max-w-[1280px] items-center gap-3 px-4 sm:px-6 lg:px-8 ${
             isHero
-              ? "h-11 pr-16 sm:pr-16 lg:pr-16" /* room for the video pause button */
+              ? "h-12 md:h-14 pr-16 sm:pr-16 lg:pr-16" /* room for the video pause button */
               : "h-8"
           }`}
         >
