@@ -1,6 +1,6 @@
 "use client";
 
-import {
+import React, {
   useCallback,
   useEffect,
   useRef,
@@ -123,23 +123,79 @@ function toHref(link?: string | null): string | null {
 const MARQUEE_ENABLED = true;
 
 /**
- * Announcement text is authored in a plain-text CMS field, but editors write
- * **like this** expecting emphasis. Without this the asterisks render
- * literally. Deliberately only `**bold**` — the bar is one line of copy, not
- * a markdown surface, and anything richer invites HTML injection from a
- * field that is not sanitised.
+ * Announcement text is plain text from the CMS (not sanitised), so it is never
+ * rendered as HTML. Only these are styled:
+ *   **text** or *text*   -> bold
+ *   "Stall No. 30"       -> amber highlight (any stall number)
+ *   a call to action      -> amber underline: from "book / register / enquire /
+ *                            enrol / apply / join / sign up" to the next
+ *                            "—", "·", "|" or the end of the message, e.g.
+ *                            "book a 15-minute meeting with our team"
  */
+const HIGHLIGHT_RE =
+  /(Stall\s+No\.?\s*\d+)|(\b(?:book|register|enquire|enroll?|apply|join|sign\s+up)\b[^—·|]*)/gi;
+
+function renderHighlights(text: string, keyPrefix: string) {
+  const out: React.ReactNode[] = [];
+  let last = 0;
+  for (const m of text.matchAll(HIGHLIGHT_RE)) {
+    const start = m.index ?? 0;
+    if (start > last) out.push(text.slice(last, start));
+    if (m[1]) {
+      out.push(
+        <span key={`${keyPrefix}-s${start}`} className="font-bold text-[#FFC83D]">
+          {m[1]}
+        </span>,
+      );
+    } else {
+      // keep trailing spaces outside the underline
+      const cta = m[2].trimEnd();
+      out.push(
+        <span
+          key={`${keyPrefix}-c${start}`}
+          className="underline decoration-[#FFC83D] decoration-2 underline-offset-[5px]"
+        >
+          {cta}
+        </span>,
+      );
+      if (cta.length < m[2].length) out.push(m[2].slice(cta.length));
+    }
+    last = start + m[0].length;
+  }
+  if (last < text.length) out.push(text.slice(last));
+  return out;
+}
+
 function renderEmphasis(text: string) {
-  return text.split(/(\*\*[^\*]+\*\*)/g).map((part, i) =>
-    part.startsWith("**") && part.endsWith("**") && part.length > 4 ? (
+  return text.split(/(\*\*[^*]+\*\*|\*[^*]+\*)/g).map((part, i) => {
+    const bold = part.match(/^\*\*([^*]+)\*\*$/) ?? part.match(/^\*([^*]+)\*$/);
+    return bold ? (
       <strong key={i} className="font-bold text-white">
-        {part.slice(2, -2)}
+        {renderHighlights(bold[1], `b${i}`)}
       </strong>
     ) : (
-      part
-    ),
-  );
+      <React.Fragment key={i}>{renderHighlights(part, `t${i}`)}</React.Fragment>
+    );
+  });
 }
+
+/**
+ * Event badge at the left of the hero strip ("MHES 2026" + "LIVE · 2–3 DEC").
+ * Shown until the event ends; after that the strip is just the messages.
+ * EVENT_LOGO_SRC: set to "/events/mhes-2026-logo-white.svg" once a white,
+ * transparent logo is added to /public; until then a text label shows.
+ */
+const EVENT_BADGE = {
+  label: "MHES 2026",
+  live: "Live · 2–3 Dec",
+  href: "/events",
+  endsAt: "2026-12-03T18:00:00+05:30",
+};
+const EVENT_LOGO_SRC: string | null = null;
+
+// Full scroll cycle in the hero strip (one pass of the messages).
+const HERO_CYCLE_DESKTOP_S = 60;
+const HERO_CYCLE_MOBILE_S = 48;
 
 const PIXELS_PER_SECOND = 30; // constant visual speed regardless of item count
 const MIN_DURATION_SECONDS = 20; // floor so a short list doesn't fly past
@@ -257,11 +313,15 @@ export default function AnnouncementTicker({
       return; // re-measure once the extra copies are laid out
     }
 
-    const next = Math.max(MIN_DURATION_SECONDS, groupWidth / PIXELS_PER_SECOND);
+    const next = isHero
+      ? window.matchMedia("(min-width: 640px)").matches
+        ? HERO_CYCLE_DESKTOP_S
+        : HERO_CYCLE_MOBILE_S
+      : Math.max(MIN_DURATION_SECONDS, groupWidth / PIXELS_PER_SECOND);
     // Ignore sub-pixel resize noise — changing animation-duration mid-flight
     // makes the track visibly jump.
     setDuration((prev) => (Math.abs(prev - next) < 0.5 ? prev : next));
-  }, [repeat]);
+  }, [repeat, isHero]);
 
   useEffect(() => {
     measure();
@@ -287,6 +347,7 @@ export default function AnnouncementTicker({
   }
 
   const visible = announcements;
+  const showBadge = Date.now() < Date.parse(EVENT_BADGE.endsAt);
 
   const hasUrgent = visible.some(
     (a) => a.priority === "URGENT" || a.priority === "HIGH",
@@ -356,7 +417,7 @@ export default function AnnouncementTicker({
         )}
 
         <span
-          className={`text-white ${isHero ? "font-semibold tracking-tight" : "font-medium"}`}
+          className={`text-white ${isHero ? "font-semibold" : "font-medium"}`}
         >
           {renderEmphasis(a.title)}
         </span>
@@ -375,12 +436,19 @@ export default function AnnouncementTicker({
 
         {/* Separator between items in the marquee. With scrolling off there is
             only one item, so the dot would just dangle after it. */}
-        {MARQUEE_ENABLED && (
-          <span
-            aria-hidden
-            className="ml-3 h-1 w-1 shrink-0 rounded-full bg-white/20"
-          />
-        )}
+        {MARQUEE_ENABLED &&
+          (isHero ? (
+            // grey diamond between messages
+            <span
+              aria-hidden
+              className="ml-8 h-[7px] w-[7px] shrink-0 rotate-45 bg-[#A8B3CF]"
+            />
+          ) : (
+            <span
+              aria-hidden
+              className="ml-3 h-1 w-1 shrink-0 rounded-full bg-white/20"
+            />
+          ))}
       </>
     );
 
@@ -392,8 +460,8 @@ export default function AnnouncementTicker({
             ? "flex shrink-0 items-center whitespace-nowrap"
             : "flex min-w-0 items-center whitespace-nowrap"
         } ${
-          // hero: same size as the "Teams we've trained at:" label below it
-          isHero ? "text-base sm:text-lg md:text-xl" : "text-sm"
+          // hero: 13px on phones, 15px from 640px up
+          isHero ? "text-[13px] sm:text-[15px]" : "text-sm"
         }`}
       >
         {a.link ? (
@@ -402,12 +470,16 @@ export default function AnnouncementTicker({
             target={a.link.startsWith("http") ? "_blank" : undefined}
             rel={a.link.startsWith("http") ? "noopener noreferrer" : undefined}
             tabIndex={focusable ? 0 : -1}
-            className="flex items-center gap-2.5 px-6 transition-opacity hover:opacity-80 hover:underline hover:underline-offset-4 focus:outline-none focus-visible:ring-2 focus-visible:ring-white/70 focus-visible:ring-offset-2 focus-visible:ring-offset-[#0040E8]"
+            className={`flex items-center gap-2.5 transition-opacity hover:opacity-85 focus:outline-none focus-visible:ring-2 focus-visible:ring-white/70 ${
+              isHero ? "pl-8" : "px-6 focus-visible:ring-offset-2 focus-visible:ring-offset-[#0040E8]"
+            }`}
           >
             {content}
           </a>
         ) : (
-          <div className="flex items-center gap-2.5 px-6">{content}</div>
+          <div className={`flex items-center gap-2.5 ${isHero ? "pl-8" : "px-6"}`}>
+            {content}
+          </div>
         )}
       </div>
     );
@@ -436,21 +508,48 @@ export default function AnnouncementTicker({
       <div
         className={
           isHero
-            ? // no coloured bar: a light shade + blur only, so the text stays
-              // readable over the moving video
-              "border-t border-white/15 bg-black/30 backdrop-blur-sm"
+            ? // deep navy with a 2px SFJ-indigo line along the top
+              // (colour set inline below: globals.css's unlayered
+              // `* { border-color }` overrides Tailwind border-colour classes)
+              "border-0 border-t-2 border-solid bg-[#0B1B3F]"
             : hasUrgent
               ? "bg-gradient-to-r from-red-600 via-rose-600 to-red-600"
               : "bg-gradient-to-r from-[#0040E8] via-[#2364EC] to-[#0040E8]"
         }
+        style={isHero ? { borderTopColor: "#4F46E5" } : undefined}
       >
         <div
           className={`mx-auto flex max-w-[1280px] items-center gap-3 px-4 sm:px-6 lg:px-8 ${
             isHero
-              ? "h-12 md:h-14 pr-16 sm:pr-16 lg:pr-16" /* room for the video pause button */
+              ? // exact px (the site's root rem is smaller than 16px);
+                // right padding leaves room for the video pause button
+                "h-[40px] pr-16 sm:h-[44px] sm:pr-16 lg:pr-16"
               : "h-8"
           }`}
         >
+          {/* Event badge (hero only, until the event ends) */}
+          {isHero && showBadge && (
+            <a
+              href={EVENT_BADGE.href}
+              tabIndex={-1}
+              aria-hidden="true"
+              className="flex shrink-0 items-center gap-2.5"
+            >
+              {EVENT_LOGO_SRC ? (
+                // eslint-disable-next-line @next/next/no-img-element
+                <img src={EVENT_LOGO_SRC} alt="" className="h-[22px] w-auto sm:h-7" />
+              ) : (
+                <span className="rounded-[4px] border-[1.5px] border-white px-2 py-0.5 text-[11px] font-extrabold tracking-wide text-white sm:text-xs">
+                  {EVENT_BADGE.label}
+                </span>
+              )}
+              <span className="hidden items-center gap-1.5 rounded-full bg-[#FFC83D] px-2.5 py-[3px] text-[10px] font-extrabold uppercase tracking-wider text-[#0B1B3F] sm:inline-flex">
+                <span className="h-1.5 w-1.5 rounded-full bg-[#0B1B3F]" />
+                {EVENT_BADGE.live}
+              </span>
+            </a>
+          )}
+
           {/* Marquee */}
           <div
             ref={containerRef}
