@@ -9,6 +9,7 @@ import {
 import Link from "next/link";
 import { ArrowRight, Pause, Play } from "lucide-react";
 import { trackCtaClick } from "@/lib/analytics";
+import AnnouncementTicker from "@/components/AnnouncementTicker";
 
 // The opening clip used to carry its title card ("AI Skilled Talent,
 // Engineered at Scale") burned into the footage. hero-01.webm replaces it
@@ -219,7 +220,7 @@ const HeroCarousel = () => {
           paused ? "Play background animation" : "Pause background animation"
         }
         aria-pressed={paused}
-        className="absolute bottom-4 right-4 z-20 rounded-full bg-black/50 p-2.5 text-white backdrop-blur-sm transition-colors hover:bg-black/70 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
+        className="absolute bottom-1.5 right-4 z-30 rounded-full bg-black/50 p-2.5 text-white backdrop-blur-sm transition-colors hover:bg-black/70 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
       >
         {paused ? (
           <Play className="h-4 w-4" aria-hidden="true" />
@@ -317,6 +318,10 @@ const HeroCarousel = () => {
               control on the hero itself. */}
         </Carousel>
       </div>
+
+      {/* Active announcements scroll along the bottom edge of the hero; each
+          one links to its URL. Renders nothing when there are none. */}
+      <AnnouncementTicker variant="hero" />
     </div>
   );
 };
