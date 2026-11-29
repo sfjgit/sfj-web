@@ -15,7 +15,8 @@ import { Pause, Play, X } from "lucide-react";
 // order an item may appear.
 type ApiAnnouncement = {
   id: string;
-  title: string;
+  // Nullable in practice: an editor can fill only `message` (seen live).
+  title?: string | null;
   message?: string | null;
   link?: string | null;
   linkText?: string | null;
@@ -65,6 +66,8 @@ function toDisplayList(items: ApiAnnouncement[]): Announcement[] {
   return items
     .filter((a) => {
       if (a.isActive === false) return false;
+      // nothing to show
+      if (!a.title?.trim() && !a.message?.trim()) return false;
       if (a.startAt && new Date(a.startAt).getTime() > now) return false;
       if (a.endAt && new Date(a.endAt).getTime() < now) return false;
       return true;
@@ -77,19 +80,39 @@ function toDisplayList(items: ApiAnnouncement[]): Announcement[] {
         new Date(a.createdAt ?? 0).getTime()
       );
     })
-    .map((a) => ({
-      id: a.id,
-      title: a.title,
-      // The field rename that kept every description invisible. Editors
-      // routinely paste the same text into both title and message; rendering
-      // both then prints the announcement twice on one line, so treat an
-      // identical message as absent.
-      description:
-        a.message && a.message.trim() !== a.title.trim() ? a.message : null,
-      link: a.link ?? null,
-      linkText: a.linkText ?? null,
-      createdAt: a.createdAt,
-    }));
+    .map((a) => {
+      // `title` can be null (message-only notices). Calling .trim() on it used
+      // to throw inside the fetch try-block, which emptied the whole list, so
+      // no announcement showed at all. Fall back to the message as headline.
+      const title = a.title?.trim() || a.message?.trim() || "";
+      const message = a.message?.trim() || "";
+      return {
+        id: a.id,
+        title,
+        // Editors routinely paste the same text into both title and message;
+        // rendering both prints the announcement twice, so treat an identical
+        // message as absent.
+        description: message && message !== title ? message : null,
+        link: toHref(a.link),
+        linkText: a.linkText ?? null,
+        createdAt: a.createdAt,
+      };
+    });
+}
+
+/** Links to sfjbs.com itself become site-relative so they open in the same tab
+ *  (and work on preview deploys); other sites stay absolute. */
+function toHref(link?: string | null): string | null {
+  if (!link?.trim()) return null;
+  try {
+    const url = new URL(link.trim());
+    if (/(^|\.)sfjbs\.com$/i.test(url.hostname)) {
+      return `${url.pathname}${url.search}${url.hash}` || "/";
+    }
+    return url.toString();
+  } catch {
+    return link.trim(); // already relative, e.g. "/events"
+  }
 }
 
 // Marquee scrolls right -> left (translateX 0 to -50%). To reverse direction,
@@ -118,10 +141,20 @@ function renderEmphasis(text: string) {
   );
 }
 
-const PIXELS_PER_SECOND = 15; // constant visual speed regardless of item count
-const MIN_DURATION_SECONDS = 40; // floor so a short list doesn't fly past
+const PIXELS_PER_SECOND = 30; // constant visual speed regardless of item count
+const MIN_DURATION_SECONDS = 20; // floor so a short list doesn't fly past
 
-export default function AnnouncementTicker() {
+/**
+ * variant "bar":  fixed full-width strip at the very top of the page.
+ * variant "hero": no background bar of its own; sits across the bottom edge of
+ *                 the home hero (place it inside a `relative` container).
+ */
+export default function AnnouncementTicker({
+  variant = "bar",
+}: {
+  variant?: "bar" | "hero";
+}) {
+  const isHero = variant === "hero";
   const [announcements, setAnnouncements] = useState<Announcement[]>([]);
   const [loading, setLoading] = useState(true);
   const [closed, setClosed] = useState(false);
@@ -376,7 +409,7 @@ export default function AnnouncementTicker() {
             target={a.link.startsWith("http") ? "_blank" : undefined}
             rel={a.link.startsWith("http") ? "noopener noreferrer" : undefined}
             tabIndex={focusable ? 0 : -1}
-            className="flex items-center gap-2.5 px-6 transition-opacity hover:opacity-80 focus:outline-none focus-visible:ring-2 focus-visible:ring-white/70 focus-visible:ring-offset-2 focus-visible:ring-offset-[#0040E8]"
+            className="flex items-center gap-2.5 px-6 transition-opacity hover:opacity-80 hover:underline hover:underline-offset-4 focus:outline-none focus-visible:ring-2 focus-visible:ring-white/70 focus-visible:ring-offset-2 focus-visible:ring-offset-[#0040E8]"
           >
             {content}
           </a>
@@ -397,8 +430,11 @@ export default function AnnouncementTicker() {
   return (
     <section
       aria-label="Announcements"
-      // className="relative z-40 w-full"
-      className="fixed left-0 top-0 z-[100] w-full"
+      className={
+        isHero
+          ? "absolute inset-x-0 bottom-0 z-20 w-full"
+          : "fixed left-0 top-0 z-[100] w-full"
+      }
       onMouseEnter={() => setPaused(true)}
       onMouseLeave={() => setPaused(false)}
       onFocus={() => setPaused(true)}
@@ -406,12 +442,22 @@ export default function AnnouncementTicker() {
     >
       <div
         className={
-          hasUrgent
-            ? "bg-gradient-to-r from-red-600 via-rose-600 to-red-600"
-            : "bg-gradient-to-r from-[#0040E8] via-[#2364EC] to-[#0040E8]"
+          isHero
+            ? // no coloured bar: a light shade + blur only, so the text stays
+              // readable over the moving video
+              "border-t border-white/15 bg-black/30 backdrop-blur-sm"
+            : hasUrgent
+              ? "bg-gradient-to-r from-red-600 via-rose-600 to-red-600"
+              : "bg-gradient-to-r from-[#0040E8] via-[#2364EC] to-[#0040E8]"
         }
       >
-        <div className="mx-auto flex h-8 max-w-[1280px] items-center gap-3 px-4 sm:px-6 lg:px-8">
+        <div
+          className={`mx-auto flex max-w-[1280px] items-center gap-3 px-4 sm:px-6 lg:px-8 ${
+            isHero
+              ? "h-11 pr-16 sm:pr-16 lg:pr-16" /* room for the video pause button */
+              : "h-8"
+          }`}
+        >
           {/* Marquee */}
           <div
             ref={containerRef}
@@ -454,8 +500,11 @@ export default function AnnouncementTicker() {
           </div>
 
           {/* Controls */}
+          {/* In the hero the video's own pause button sits at this corner, so
+              the ticker relies on pause-on-hover / pause-on-focus instead of a
+              second, identical icon. */}
           <div className="ml-1 flex shrink-0 items-center gap-0.5">
-            {shouldAnimate && (
+            {shouldAnimate && !isHero && (
               <button
                 type="button"
                 onClick={() => setPaused((p) => !p)}
@@ -473,14 +522,16 @@ export default function AnnouncementTicker() {
               </button>
             )}
 
-            <button
-              type="button"
-              onClick={() => setClosed(true)}
-              aria-label="Close announcements"
-              className="flex h-8 w-8 items-center justify-center rounded-full text-white/60 transition hover:bg-white/10 hover:text-white"
-            >
-              <X className="h-4 w-4" />
-            </button>
+            {!isHero && (
+              <button
+                type="button"
+                onClick={() => setClosed(true)}
+                aria-label="Close announcements"
+                className="flex h-8 w-8 items-center justify-center rounded-full text-white/60 transition hover:bg-white/10 hover:text-white"
+              >
+                <X className="h-4 w-4" />
+              </button>
+            )}
           </div>
         </div>
       </div>
