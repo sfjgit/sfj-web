@@ -46,7 +46,7 @@ import {
   TALENT_MAP,
   TESTIMONIALS,
   TICKER,
-  TOPICS,
+  // TOPICS,
   VALUE,
   WHO_WE_ARE,
   WHY_VISIT,
@@ -61,10 +61,14 @@ import DeptFilter from "./components/DeptFilter";
 import MeetingForm from "./components/MeetingForm";
 import Enhancements from "./components/Enhancements";
 import ArrowIcon from "./components/ArrowIcon";
-import TopicRows from "./components/TopicRows";
+// import TopicRows from "./components/TopicRows";
 
 /* The live site already loads Geist; this keeps the route self-contained. */
-const geist = Geist({ subsets: ["latin"], display: "swap", variable: "--mhes-font" });
+const geist = Geist({
+  subsets: ["latin"],
+  display: "swap",
+  variable: "--mhes-font",
+});
 
 const TITLE = "SFJ at MHES 2026 Mumbai | AI-Ready Campuses | Stall 30";
 const DESCRIPTION =
@@ -82,7 +86,14 @@ export const metadata: Metadata = {
     title: TITLE,
     description: DESCRIPTION,
     locale: "en_IN",
-    images: [{ url: `${SITE_URL}${OG_IMAGE}`, width: 1200, height: 630, alt: "SFJ at MHES 2026, Stall 30, Hotel Sahara Star, Mumbai" }],
+    images: [
+      {
+        url: `${SITE_URL}${OG_IMAGE}`,
+        width: 1200,
+        height: 630,
+        alt: "SFJ at MHES 2026, Stall 30, Hotel Sahara Star, Mumbai",
+      },
+    ],
   },
   twitter: {
     card: "summary_large_image",
@@ -139,13 +150,16 @@ const keepHyphens = (text: string) =>
       </span>
     ) : (
       part
-    )
+    ),
   );
 
 export default function MhesEventPage() {
   return (
     <div id={ROOT_ID} className={`${styles.root} ${geist.variable}`}>
-      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
+      />
       {/* Runs while the HTML is still parsing, before the hero is drawn: puts the
           hero in its "before entrance" pose so the GSAP entrance starts on the very
           first frame without a jump. Skipped for reduced motion; mhes.module.css has
@@ -179,13 +193,32 @@ export default function MhesEventPage() {
                 holding the white top shape and the blue bottom band (SVG paths,
                 stretched with preserveAspectRatio="none"). Desktop only. */}
             <div className={styles.heroShapes} aria-hidden="true">
-              <svg className={styles.heroShapeTop} viewBox="0 0 1509 626" preserveAspectRatio="none" focusable="false">
+              <svg
+                className={styles.heroShapeTop}
+                viewBox="0 0 1509 626"
+                preserveAspectRatio="none"
+                focusable="false"
+              >
                 <path d="M1094.44 620.564L1488.76 521.027L1508.4 0.396L0 187.564L1082.13 619.745C1086.04 621.309 1090.35 621.596 1094.44 620.564Z" />
               </svg>
-              <svg className={styles.heroShapeBand} viewBox="0 0 1619 695" preserveAspectRatio="none" focusable="false">
-                <path className={styles.bandFill} d="M1614.93 180.179L1600.96 618.127L101.355 694.321L2.213 393.013L1211.76 2.386C1216.5 0.853 1221.65 1.149 1226.19 3.215L1614.93 180.179Z" />
-                <path className={styles.bandAccent} d="M0.619 386.118L2.208 393.013L1219.13 0.003Z" />
-                <path className={styles.bandEdge} d="M0 382.048L0.804 386.475L1219.15 0Z" />
+              <svg
+                className={styles.heroShapeBand}
+                viewBox="0 0 1619 695"
+                preserveAspectRatio="none"
+                focusable="false"
+              >
+                <path
+                  className={styles.bandFill}
+                  d="M1614.93 180.179L1600.96 618.127L101.355 694.321L2.213 393.013L1211.76 2.386C1216.5 0.853 1221.65 1.149 1226.19 3.215L1614.93 180.179Z"
+                />
+                <path
+                  className={styles.bandAccent}
+                  d="M0.619 386.118L2.208 393.013L1219.13 0.003Z"
+                />
+                <path
+                  className={styles.bandEdge}
+                  d="M0 382.048L0.804 386.475L1219.15 0Z"
+                />
               </svg>
             </div>
 
@@ -209,9 +242,13 @@ export default function MhesEventPage() {
                       <span className={styles.ticketCard}>
                         <span className={styles.ticketBody}>
                           <span className={styles.ticketTitle}>MHES 2026</span>
-                          <span className={styles.ticketMeta}>2–3 Dec 2026 · Stall 30</span>
+                          <span className={styles.ticketMeta}>
+                            2–3 Dec 2026 · Stall 30
+                          </span>
                         </span>
-                        <span className={styles.ticketLabel}>Book a meeting</span>
+                        <span className={styles.ticketLabel}>
+                          Book a meeting
+                        </span>
                       </span>
                       <span className={styles.arrowBox}>
                         <ArrowIcon />
@@ -282,9 +319,17 @@ export default function MhesEventPage() {
               <a href={ICS_HREF} download className={styles.textLink}>
                 Add to Calendar <span aria-hidden="true">↗</span>
               </a>
-              <a href={MAPS_HREF} target="_blank" rel="noopener noreferrer" className={styles.textLink}>
+              <a
+                href={MAPS_HREF}
+                target="_blank"
+                rel="noopener noreferrer"
+                className={styles.textLink}
+              >
                 Get Directions <span aria-hidden="true">↗</span>
-                <span className={styles.srOnly}> (opens Google Maps in a new tab)</span>
+                <span className={styles.srOnly}>
+                  {" "}
+                  (opens Google Maps in a new tab)
+                </span>
               </a>
             </div>
           </div>
@@ -307,7 +352,12 @@ export default function MhesEventPage() {
             </div>
             <ul className={styles.floatCards} aria-label="SFJ at a glance">
               {FLOAT_CARDS.map((c, i) => (
-                <li key={c.title} className={styles.floatSlot} data-slot={i + 1} data-speed={c.speed}>
+                <li
+                  key={c.title}
+                  className={styles.floatSlot}
+                  data-slot={i + 1}
+                  data-speed={c.speed}
+                >
                   <div
                     className={styles.floatCard}
                     data-tone={c.tone}
@@ -327,9 +377,17 @@ export default function MhesEventPage() {
                         />
                       </div>
                     )}
-                    <span className={styles.floatKicker}>{keepHyphens(c.kicker)}</span>
-                    {c.big && <span className={styles.floatBig}>{keepHyphens(c.big)}</span>}
-                    <span className={styles.floatTitle}>{keepHyphens(c.title)}</span>
+                    <span className={styles.floatKicker}>
+                      {keepHyphens(c.kicker)}
+                    </span>
+                    {c.big && (
+                      <span className={styles.floatBig}>
+                        {keepHyphens(c.big)}
+                      </span>
+                    )}
+                    <span className={styles.floatTitle}>
+                      {keepHyphens(c.title)}
+                    </span>
                   </div>
                 </li>
               ))}
@@ -338,17 +396,30 @@ export default function MhesEventPage() {
         </section>
 
         {/* 3 ─ What We Do · ECAP pathway as stacked cards (Engage "Day 1/2/3" pattern) */}
-        <section className={styles.section} aria-labelledby="ecap-title" id="pathway">
+        <section
+          className={styles.section}
+          aria-labelledby="ecap-title"
+          id="pathway"
+        >
           <div className={styles.container}>
             <div className={styles.sectionHead} data-reveal>
               <p className={styles.eyebrow}>What We Do</p>
               <h2 id="ecap-title" className={styles.h2}>
-                Educate → Certify → <span className={styles.accentText}>Apprenticeship → Placement</span>
+                Educate → Certify →{" "}
+                <span className={styles.accentText}>
+                  Apprenticeship → Placement
+                </span>
               </h2>
             </div>
             <ol className={styles.stack}>
               {ECAP_CARDS.map((c, i) => (
-                <li key={c.step} className={styles.stackCard} data-tone={c.tone} data-stack-card style={css({ "--i": i })}>
+                <li
+                  key={c.step}
+                  className={styles.stackCard}
+                  data-tone={c.tone}
+                  data-stack-card
+                  style={css({ "--i": i })}
+                >
                   <div className={styles.stackText}>
                     <p className={styles.stackStep}>
                       Step {i + 1} · {c.step}
@@ -363,7 +434,9 @@ export default function MhesEventPage() {
                     <a
                       href={c.cta.href}
                       className={styles.splitBtn}
-                      data-track={c.cta.href === "#meet" ? "hero_cta_click" : undefined}
+                      data-track={
+                        c.cta.href === "#meet" ? "hero_cta_click" : undefined
+                      }
                       data-track-label={`ecap_${c.step.toLowerCase()}`}
                     >
                       <span className={styles.splitLabel}>{c.cta.label}</span>
@@ -378,7 +451,10 @@ export default function MhesEventPage() {
                     </span>
                     {/* photo frame (Engage "Day" card shape); a placeholder until
                         ECAP_CARDS[n].image is set in content.ts */}
-                    <div className={styles.stackMedia} data-has-image={c.image ? "" : undefined}>
+                    <div
+                      className={styles.stackMedia}
+                      data-has-image={c.image ? "" : undefined}
+                    >
                       {c.image && (
                         <Image
                           src={c.image}
@@ -387,19 +463,35 @@ export default function MhesEventPage() {
                           sizes="(min-width: 960px) 50vw, 100vw"
                           loading="lazy"
                           className={styles.stackImg}
-                          style={c.imagePosition ? css({ "--img-pos": c.imagePosition }) : undefined}
+                          style={
+                            c.imagePosition
+                              ? css({ "--img-pos": c.imagePosition })
+                              : undefined
+                          }
                         />
                       )}
                     </div>
                     {!c.image && (
-                        <span className={styles.stackMediaHint} aria-hidden="true">
-                          <svg viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round">
-                            <rect x="3" y="4" width="18" height="16" rx="2.5" />
-                            <circle cx="8.5" cy="9.5" r="1.8" />
-                            <path d="M21 16l-5.2-5.2a1.5 1.5 0 0 0-2.1 0L6 18.5" />
-                          </svg>
-                          <span>Photo · 1200 × 900</span>
-                        </span>
+                      <span
+                        className={styles.stackMediaHint}
+                        aria-hidden="true"
+                      >
+                        <svg
+                          viewBox="0 0 24 24"
+                          width="28"
+                          height="28"
+                          fill="none"
+                          stroke="currentColor"
+                          strokeWidth="1.6"
+                          strokeLinecap="round"
+                          strokeLinejoin="round"
+                        >
+                          <rect x="3" y="4" width="18" height="16" rx="2.5" />
+                          <circle cx="8.5" cy="9.5" r="1.8" />
+                          <path d="M21 16l-5.2-5.2a1.5 1.5 0 0 0-2.1 0L6 18.5" />
+                        </svg>
+                        <span>Photo · 1200 × 900</span>
+                      </span>
                     )}
                     <p className={styles.stackPanelLabel}>{c.panelLabel}</p>
                     <ul className={styles.stackChips}>
@@ -415,12 +507,17 @@ export default function MhesEventPage() {
         </section>
 
         {/* 4 ─ Maharashtra Talent Map 2026 (Engage stats pattern) */}
-        <section className={`${styles.section} ${styles.sectionLine}`} aria-labelledby="map-title" id="talent-map">
+        <section
+          className={`${styles.section} ${styles.sectionLine}`}
+          aria-labelledby="map-title"
+          id="talent-map"
+        >
           <div className={styles.container}>
             <div className={styles.sectionHead} data-reveal>
               <p className={styles.eyebrow}>{TALENT_MAP.eyebrow}</p>
               <h2 id="map-title" className={styles.display}>
-                Five regions. <span className={styles.accentText}>One talent pipeline.</span>
+                Five regions.{" "}
+                <span className={styles.accentText}>One talent pipeline.</span>
               </h2>
               <p className={styles.bodyLg}>{TALENT_MAP.intro}</p>
             </div>
@@ -453,7 +550,9 @@ export default function MhesEventPage() {
                       <p>{r.employers}</p>
                     </div>
                     <div>
-                      <h4 className={styles.miniHead}>Job roles we certify for</h4>
+                      <h4 className={styles.miniHead}>
+                        Job roles we certify for
+                      </h4>
                       <ul className={styles.roleList}>
                         {r.roles.map((role) => (
                           <li key={role}>{role}</li>
@@ -474,14 +573,24 @@ export default function MhesEventPage() {
 
         {/* 4b ─ OPTIONAL: Engage "image + Why Attend / Experience / Takeaways" (hidden until WHY_VISIT has copy) */}
         {WHY_VISIT.length > 0 && (
-          <section className={`${styles.section} ${styles.sectionLine}`} aria-labelledby="visit-title">
+          <section
+            className={`${styles.section} ${styles.sectionLine}`}
+            aria-labelledby="visit-title"
+          >
             <h2 id="visit-title" className={styles.srOnly}>
               Why visit Stall 30
             </h2>
             <div className={`${styles.container} ${styles.whyVisit}`}>
               <div className={styles.whyVisitMedia} data-reveal>
                 {WHY_VISIT_PHOTO ? (
-                  <Image src={WHY_VISIT_PHOTO} alt="" fill sizes="(min-width: 960px) 40vw, 100vw" loading="lazy" className={styles.stackImg} />
+                  <Image
+                    src={WHY_VISIT_PHOTO}
+                    alt=""
+                    fill
+                    sizes="(min-width: 960px) 40vw, 100vw"
+                    loading="lazy"
+                    className={styles.stackImg}
+                  />
                 ) : (
                   <div className={styles.whyVisitFallback}>
                     <span>Stall {EVENT.stall}</span>
@@ -506,7 +615,9 @@ export default function MhesEventPage() {
           <div className={styles.container}>
             <div className={styles.whyHead} data-reveal>
               <div>
-                <p className={styles.eyebrow}>The value we bring to your institution</p>
+                <p className={styles.eyebrow}>
+                  The value we bring to your institution
+                </p>
                 <h2 id="why-title" className={styles.display}>
                   Why SFJ
                 </h2>
@@ -525,7 +636,11 @@ export default function MhesEventPage() {
                     key={v.title}
                     className={styles.fanCard}
                     data-tone={FAN_STYLE[i].tone}
-                    style={css({ "--rot": FAN_STYLE[i].rot, "--y": FAN_STYLE[i].y, "--i": i })}
+                    style={css({
+                      "--rot": FAN_STYLE[i].rot,
+                      "--y": FAN_STYLE[i].y,
+                      "--i": i,
+                    })}
                   >
                     <span className={styles.fanNum} aria-hidden="true">
                       {String(i + 1).padStart(2, "0")}
@@ -540,19 +655,28 @@ export default function MhesEventPage() {
         </section>
 
         {/* 6 ─ Every Department. AI-Ready. */}
-        <section className={`${styles.section} ${styles.sectionLine}`} aria-labelledby="dept-title" id="departments">
+        <section
+          className={`${styles.section} ${styles.sectionLine}`}
+          aria-labelledby="dept-title"
+          id="departments"
+        >
           <div className={styles.container}>
             <div className={styles.sectionHead} data-reveal>
               <p className={styles.eyebrow}>{DEPT_SECTION.eyebrow}</p>
               <h2 id="dept-title" className={styles.display}>
-                Every Department. <span className={styles.accentText}>AI-Ready.</span>
+                Every Department.{" "}
+                <span className={styles.accentText}>AI-Ready.</span>
               </h2>
               <p className={styles.bodyLg}>{DEPT_SECTION.intro}</p>
             </div>
 
             <DeptFilter filters={DEPT_FILTERS}>
               {DEPARTMENTS.map((d) => (
-                <article key={d.name} className={styles.deptCard} data-tags={d.tags.join(" ")}>
+                <article
+                  key={d.name}
+                  className={styles.deptCard}
+                  data-tags={d.tags.join(" ")}
+                >
                   <h3 className={styles.deptName}>{d.name}</h3>
                   <p className={styles.deptRoles}>{d.roles}</p>
                   <dl className={styles.deptMeta}>
@@ -571,7 +695,12 @@ export default function MhesEventPage() {
 
             <div className={styles.ctaBand} data-reveal>
               <p>{DEPT_SECTION.cta}</p>
-              <a href="#meet" className={`${styles.splitBtn} ${styles.splitOnDark}`} data-track="hero_cta_click" data-track-label="dept_band">
+              <a
+                href="#meet"
+                className={`${styles.splitBtn} ${styles.splitOnDark}`}
+                data-track="hero_cta_click"
+                data-track-label="dept_band"
+              >
                 <span className={styles.splitLabel}>Book a meeting</span>
                 <span className={styles.arrowBox}>
                   <ArrowIcon />
@@ -582,12 +711,19 @@ export default function MhesEventPage() {
         </section>
 
         {/* 7 ─ 100 Employers */}
-        <section className={`${styles.section} ${styles.sectionLine}`} aria-labelledby="emp-title" id="employers">
+        <section
+          className={`${styles.section} ${styles.sectionLine}`}
+          aria-labelledby="emp-title"
+          id="employers"
+        >
           <div className={styles.container}>
             <div className={styles.sectionHead} data-reveal>
               <p className={styles.eyebrow}>{EMPLOYER_SECTION.eyebrow}</p>
               <h2 id="emp-title" className={styles.display}>
-                {EMPLOYER_SECTION.heading} <span className={styles.accentText}>{EMPLOYER_SECTION.headingAccent}</span>
+                {EMPLOYER_SECTION.heading}{" "}
+                <span className={styles.accentText}>
+                  {EMPLOYER_SECTION.headingAccent}
+                </span>
               </h2>
               <p className={styles.bodyLg}>{EMPLOYER_SECTION.intro}</p>
             </div>
@@ -620,7 +756,10 @@ export default function MhesEventPage() {
         </section>
 
         {/* 8 ─ Talent migration + Funding */}
-        <section className={styles.section} aria-label="Talent migration and funding facilitation">
+        <section
+          className={styles.section}
+          aria-label="Talent migration and funding facilitation"
+        >
           <div className={`${styles.container} ${styles.twoCol}`}>
             <article className={styles.panelDark} data-reveal>
               <p className={styles.eyebrowLight}>Talent migration</p>
@@ -630,7 +769,8 @@ export default function MhesEventPage() {
               <p>{MIGRATION.marathwada}</p>
               <p>{MIGRATION.close}</p>
               <p className={styles.panelSource}>
-                Sources: company, MIDC, NICDC and press reports (2025–26); Lok Sabha USQ 1507 (Feb 2026).
+                Sources: company, MIDC, NICDC and press reports (2025–26); Lok
+                Sabha USQ 1507 (Feb 2026).
               </p>
             </article>
             <article className={styles.panelLight} data-reveal>
@@ -651,7 +791,10 @@ export default function MhesEventPage() {
 
         {/* 8b ─ OPTIONAL: testimonials carousel (hidden until TESTIMONIALS has real, approved quotes) */}
         {TESTIMONIALS.length > 0 && (
-          <section className={`${styles.section} ${styles.sectionLine}`} aria-labelledby="testi-title">
+          <section
+            className={`${styles.section} ${styles.sectionLine}`}
+            aria-labelledby="testi-title"
+          >
             <div className={styles.container}>
               <div className={styles.sectionHead} data-reveal>
                 <p className={styles.eyebrow}>Testimonials</p>
@@ -659,14 +802,30 @@ export default function MhesEventPage() {
                   From the campuses we work with.
                 </h2>
               </div>
-              <ul className={styles.testiTrack} aria-label="Testimonials, scroll sideways for more">
+              <ul
+                className={styles.testiTrack}
+                aria-label="Testimonials, scroll sideways for more"
+              >
                 {TESTIMONIALS.map((t, i) => (
-                  <li key={t.name + i} className={styles.testiCard} data-tone={["navy", "tint", "ink"][i % 3]}>
+                  <li
+                    key={t.name + i}
+                    className={styles.testiCard}
+                    data-tone={["navy", "tint", "ink"][i % 3]}
+                  >
                     <blockquote>
                       <p>&ldquo;{t.quote}&rdquo;</p>
                     </blockquote>
                     <div className={styles.testiWho}>
-                      {t.photo && <Image src={t.photo} alt="" width={56} height={56} className={styles.avatar} loading="lazy" />}
+                      {t.photo && (
+                        <Image
+                          src={t.photo}
+                          alt=""
+                          width={56}
+                          height={56}
+                          className={styles.avatar}
+                          loading="lazy"
+                        />
+                      )}
                       <p>
                         <strong>{t.name}</strong>
                         <span>
@@ -689,14 +848,20 @@ export default function MhesEventPage() {
               <h2 id="meet-title" className={styles.h2Light}>
                 Meet us @ Stall 30
                 <span className={styles.h2Sub}>
-                  <span className={styles.srOnly}> · </span>Hotel Sahara Star · 2–3 Dec 2026
+                  <span className={styles.srOnly}> · </span>Hotel Sahara Star ·
+                  2–3 Dec 2026
                 </span>
               </h2>
             </div>
-            <h3 className={styles.topicsLead}>What would you like to discuss?</h3>
-            <TopicRows topics={TOPICS} formEnabled={FORM_ENABLED} contactEmail={CONTACT.email} />
+            {/* <h3 className={styles.topicsLead}>
+              What would you like to discuss?
+            </h3> */}
+            {/* <TopicRows topics={TOPICS} formEnabled={FORM_ENABLED} contactEmail={CONTACT.email} /> */}
           </div>
-          <div className={`${styles.container} ${styles.meetGrid}`} data-solo={FORM_ENABLED ? undefined : ""}>
+          <div
+            className={`${styles.container} ${styles.meetGrid}`}
+            data-solo={FORM_ENABLED ? undefined : ""}
+          >
             <div className={styles.meetIntro}>
               <p className={styles.meetLead}>
                 {FORM_ENABLED
@@ -707,7 +872,14 @@ export default function MhesEventPage() {
               <div className={styles.contactCard}>
                 <div className={styles.contactWho}>
                   {CONTACT_PHOTO ? (
-                    <Image src={CONTACT_PHOTO} alt={CONTACT.name} width={64} height={64} className={styles.avatar} loading="lazy" />
+                    <Image
+                      src={CONTACT_PHOTO}
+                      alt={CONTACT.name}
+                      width={64}
+                      height={64}
+                      className={styles.avatar}
+                      loading="lazy"
+                    />
                   ) : (
                     <span className={styles.avatarFallback} aria-hidden="true">
                       NS
@@ -721,12 +893,16 @@ export default function MhesEventPage() {
                 <ul className={styles.contactLinks}>
                   <li>
                     <a href={`tel:${CONTACT.phoneTel}`}>
-                      <span className={styles.contactKey}>Call</span> {CONTACT.phoneDisplay}
+                      <span className={styles.contactKey}>Call</span>{" "}
+                      {CONTACT.phoneDisplay}
                     </a>
                   </li>
                   <li>
-                    <a href={`mailto:${CONTACT.email}?subject=${encodeURIComponent("Meeting at MHES 2026, Stall 30")}`}>
-                      <span className={styles.contactKey}>Email</span> {CONTACT.email}
+                    <a
+                      href={`mailto:${CONTACT.email}?subject=${encodeURIComponent("Meeting at MHES 2026, Stall 30")}`}
+                    >
+                      <span className={styles.contactKey}>Email</span>{" "}
+                      {CONTACT.email}
                     </a>
                   </li>
                   <li>
@@ -737,8 +913,12 @@ export default function MhesEventPage() {
                       data-track="whatsapp_click"
                       data-track-label="contact_card"
                     >
-                      <span className={styles.contactKey}>WhatsApp</span> Message Nitin
-                      <span className={styles.srOnly}> (opens in a new tab)</span>
+                      <span className={styles.contactKey}>WhatsApp</span>{" "}
+                      Message Nitin
+                      <span className={styles.srOnly}>
+                        {" "}
+                        (opens in a new tab)
+                      </span>
                     </a>
                   </li>
                 </ul>
@@ -793,9 +973,17 @@ export default function MhesEventPage() {
                 <a href={ICS_HREF} download className={styles.textLink}>
                   Add to Calendar <span aria-hidden="true">↗</span>
                 </a>
-                <a href={MAPS_HREF} target="_blank" rel="noopener noreferrer" className={styles.textLink}>
+                <a
+                  href={MAPS_HREF}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className={styles.textLink}
+                >
                   Get Directions <span aria-hidden="true">↗</span>
-                  <span className={styles.srOnly}> (opens Google Maps in a new tab)</span>
+                  <span className={styles.srOnly}>
+                    {" "}
+                    (opens Google Maps in a new tab)
+                  </span>
                 </a>
               </div>
             </div>
@@ -805,7 +993,10 @@ export default function MhesEventPage() {
 
       {/* No page footer: the site's own footer follows. Only this page's
           sources & disclaimers line stays (it backs the stats and employer lists). */}
-      <aside className={`${styles.container} ${styles.sourcesBlock}`} aria-label="Sources and disclaimers">
+      <aside
+        className={`${styles.container} ${styles.sourcesBlock}`}
+        aria-label="Sources and disclaimers"
+      >
         <SourcesLine />
       </aside>
       <Enhancements rootId={ROOT_ID} />
