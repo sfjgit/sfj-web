@@ -292,11 +292,6 @@ export default function AnnouncementTicker({
     (a) => a.priority === "URGENT" || a.priority === "HIGH",
   );
 
-  const isNew = (createdAt?: string) =>
-    createdAt
-      ? Date.now() - new Date(createdAt).getTime() < 7 * 24 * 60 * 60 * 1000
-      : false;
-
   // const renderItem = (a: Announcement, key: string, focusable: boolean) => {
   //   const urgent = a.priority === "URGENT" || a.priority === "HIGH";
   //   const fresh = isNew(a.createdAt);
@@ -350,7 +345,6 @@ export default function AnnouncementTicker({
 
   const renderItem = (a: Announcement, key: string, focusable: boolean) => {
     const urgent = a.priority === "URGENT" || a.priority === "HIGH";
-    const fresh = isNew(a.createdAt);
 
     const content = (
       <>
@@ -358,12 +352,6 @@ export default function AnnouncementTicker({
           <span className="relative flex h-1.5 w-1.5 shrink-0">
             <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-red-300 opacity-75" />
             <span className="relative inline-flex h-1.5 w-1.5 rounded-full bg-red-300" />
-          </span>
-        )}
-
-        {fresh && !urgent && (
-          <span className="shrink-0 rounded-full bg-white px-1.5 py-0.5 text-[9px] font-bold uppercase tracking-wider text-[#0040E8]">
-            New
           </span>
         )}
 
