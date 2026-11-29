@@ -871,11 +871,11 @@
     align-self: start;
     justify-self: end;
     grid-template-columns: var(--lock-text) var(--lock-logo);
-    column-gap: 1.944cqw;
+    column-gap: 0.444cqw; /* tighter gap moves the text column further right */
     row-gap: 1.389cqw;
     align-items: start;
     justify-items: start;
-    margin: calc(0.18 * var(--hero-h1)) 0 0;
+    margin: calc(0.18 * var(--hero-h1)) -2cqw 0 0; /* nudge the lockup right */
     padding: 0;
     background: none;
     clip-path: none;
