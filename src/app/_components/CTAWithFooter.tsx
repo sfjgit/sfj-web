@@ -455,6 +455,14 @@ const CTAWithFooter = () => {
                     </li>
                     <li>
                       <Link
+                        href="/brand-center"
+                        className="text-gray-700 hover:text-gray-900 transition-colors text-[11px]"
+                      >
+                        Brand Center
+                      </Link>
+                    </li>
+                    <li>
+                      <Link
                         href={contactHref}
                         className="text-gray-700 hover:text-gray-900 transition-colors text-[11px]"
                       >
