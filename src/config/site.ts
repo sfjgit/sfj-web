@@ -102,6 +102,7 @@ export const PUBLIC_ROUTES = [
   "/life-at-sfjbs",
   "/partners",
   "/blog",
+  "/brand-center",
   "/products/caspa",
   "/products/lms",
   "/products/meta",
