@@ -396,9 +396,13 @@ const Navigation = () => {
       <nav className="fixed top-0 w-full z-50 transition-all duration-300 px-10 sm:px-16 lg:px-28 pt-6 mt-4.5">
         {/* <nav className="fixed top-0 w-full z-50 transition-all duration-300 px-10 sm:px-16 lg:px-28 pt-6"> */}
         <div className="relative max-w-4xl mx-auto bg-white/95 backdrop-blur-md rounded-xl shadow-lg border border-gray-200/50 px-6">
-          <div className="flex items-center gap-4 py-1">
+          <div className="flex items-center gap-4 py-1 md:justify-between">
             {/* Logo */}
-            <div className="flex items-center gap-3 flex-1">
+            {/* Desktop: logo, each link and the profile area are spaced evenly
+                (justify-between on the row; the links wrapper is display:contents
+                so every link is its own item). Mobile: logo stretches so the
+                menu button stays on the right. */}
+            <div className="flex items-center gap-3 flex-1 md:flex-none md:pr-4">
               <Link
                 href="/"
                 className="flex flex-col items-center group transition-transform hover:scale-105"
@@ -406,11 +410,12 @@ const Navigation = () => {
                 <div className="relative ml-2.5">
                   <Image
                     // src="/SFJ-logo.jpg"
-                    src="/SFJ-Logo(updated).png"
+                    // src="/SFJ-Logo(updated).png"
+                    src="/sfj-logo-updated-1.png"
                     alt="SFJ Business Solutions"
-                    className="h-9 w-auto object-contain rounded-md"
+                    className="h-5 w-10 object-contain rounded-md"
                     quality={100}
-                    width={200}
+                    width={100}
                     height={100}
                   />
                   <div className="absolute inset-0 rounded-lg bg-gradient-to-tr from-blue-600/20 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300"></div>
@@ -419,7 +424,7 @@ const Navigation = () => {
             </div>
 
             {/* Desktop Navigation - center links */}
-            <div className="hidden md:flex items-center gap-2 lg:gap-4 flex-shrink-0">
+            <div className="hidden md:contents">
               {navigationItems.map((item) => (
                 <div key={item.path} className="relative">
                   {item.label === "What We Do" ? (
@@ -517,7 +522,7 @@ const Navigation = () => {
             </div>
 
             {/* Desktop Navigation - right buttons */}
-            <div className="hidden md:flex items-center flex-1 justify-end">
+            <div className="hidden md:flex items-center justify-end">
               {/* Auth Section — defaults to the logged-out state immediately
                 rather than a loading skeleton, since confirming a session
                 always needs a network round trip (the refresh token lives
