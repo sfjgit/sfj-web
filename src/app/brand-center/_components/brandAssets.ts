@@ -56,6 +56,19 @@ export const logoPng = (logo: string) => asset(`logos/${logo}.png`);
 export const logoFile = (logo: string, ext: string) => asset(`logos/${logo}.${ext}`);
 export const pairZip = (pair: string) => asset(`logos/pairs/${pair}.zip`);
 
+/**
+ * Logos hidden from the page for now: the stacked versions, with
+ * "Business Solutions" set underneath "SFJ". The files stay in public/brand,
+ * only the page stops showing them. Empty this list to bring them back.
+ */
+export const HIDDEN_LOGOS = new Set<string>([
+  "sfj-full-colour",
+  "sfj-full-white",
+  "sfj-full-white-yellow",
+  "sfj-full-black",
+]);
+const isShown = (logo?: string) => !logo || !HIDDEN_LOGOS.has(logo);
+
 export const BRAND_LOGO = logoPng("sfj-horizontal-colour");
 export const BRAND_LOGO_WHITE = logoPng("sfj-horizontal-white");
 
@@ -72,6 +85,8 @@ export type QuickItem = {
   preview: string;
   bg: PanelBg;
   placeholder: string;
+  /** the logo this card shows, if any — used to hide it via HIDDEN_LOGOS */
+  logo?: string;
   /** one button per format / file */
   files: { label: string; href: string }[];
   /** the bundle behind the main button */
@@ -81,7 +96,7 @@ export type QuickItem = {
 const formatFiles = (base: string, exts: string[]) =>
   exts.map((ext) => ({ label: ext.toUpperCase(), href: asset(`${base}.${ext}`) }));
 
-export const QUICK_DOWNLOADS: QuickItem[] = [
+const ALL_QUICK_DOWNLOADS: QuickItem[] = [
   {
     title: "SFJ logo pair (colour + white)",
     preview: logoPng("sfj-mark-colour"),
@@ -95,6 +110,7 @@ export const QUICK_DOWNLOADS: QuickItem[] = [
     preview: logoPng("sfj-full-colour"),
     bg: "white",
     placeholder: "FULL LOGO",
+    logo: "sfj-full-colour",
     files: formatFiles("logos/sfj-full-colour", ["svg", "png", "pdf"]),
     download: { label: "Download pair (ZIP)", href: pairZip("sfj-full-pair-1") },
   },
@@ -103,6 +119,7 @@ export const QUICK_DOWNLOADS: QuickItem[] = [
     preview: logoPng("sfj-full-white"),
     bg: "navy",
     placeholder: "WHITE LOGO",
+    logo: "sfj-full-white",
     files: formatFiles("logos/sfj-full-white", ["svg", "png"]),
     download: { label: "Download all (ZIP)", href: asset("logos/sfj-white-logos.zip") },
   },
@@ -137,6 +154,8 @@ export const QUICK_DOWNLOADS: QuickItem[] = [
   },
 ];
 
+export const QUICK_DOWNLOADS = ALL_QUICK_DOWNLOADS.filter((q) => isShown(q.logo));
+
 // ── 02 Logos ──────────────────────────────────────────────────────────────
 export type LogoPair = {
   key: string;
@@ -148,7 +167,7 @@ export type LogoPair = {
 
 export const LOGO_FORMATS = ["svg", "png", "pdf"] as const;
 
-export const LOGO_PAIRS: LogoPair[] = [
+const ALL_LOGO_PAIRS: LogoPair[] = [
   {
     key: "sfj-mark-pair-1",
     title: "Pair 1 · SFJ — colour + white",
@@ -205,18 +224,26 @@ export const LOGO_PAIRS: LogoPair[] = [
   },
 ];
 
+/** Hidden logos drop out of their card; a card left with no logos is hidden. */
+export const LOGO_PAIRS = ALL_LOGO_PAIRS.map((pair) => ({
+  ...pair,
+  panels: pair.panels.filter((p) => isShown(p.logo)),
+})).filter((pair) => pair.panels.length > 0);
+
 export const LOGO_USAGE = {
   clearSpaceLogo: logoPng("sfj-mark-colour"),
   clearSpaceRule:
     "Keep a gap equal to the height of the yellow accent on every side.",
   minSizes: [
-    { logo: logoPng("sfj-full-colour"), label: "Full logo: 120 px / 30 mm", w: "w-[72px]" },
-    { logo: logoPng("sfj-mark-colour"), label: "SFJ mark: 80 px / 20 mm", w: "w-[52px]" },
-  ],
+    { name: "sfj-full-colour", label: "Full logo: 120 px / 30 mm", w: "w-[72px]" },
+    { name: "sfj-mark-colour", label: "SFJ mark: 80 px / 20 mm", w: "w-[52px]" },
+  ]
+    .filter((m) => isShown(m.name))
+    .map((m) => ({ ...m, logo: logoPng(m.name) })),
   minSizeNote: "Below this size, use the icon-only logo.",
   backgrounds: [
-    { label: "Light background → colour logo", logo: logoPng("sfj-full-colour"), bg: "white" as PanelBg },
-    { label: "Navy background → white logo", logo: logoPng("sfj-full-white"), bg: "navy" as PanelBg },
+    { label: "Light background → colour logo", logo: logoPng("sfj-horizontal-colour"), bg: "white" as PanelBg },
+    { label: "Navy background → white logo", logo: logoPng("sfj-horizontal-white"), bg: "navy" as PanelBg },
   ],
 };
 
@@ -318,7 +345,6 @@ export const CAPTION_SAMPLE =
 
 // ── 05 Co-branding ────────────────────────────────────────────────────────
 export const CO_BRANDING = {
-  sfjLogo: logoPng("sfj-full-colour"),
   lockup: asset("co-branding/partner-lockup.png"),
   lockupRule:
     "Equal height · divider line · SFJ on the left unless the partner leads the programme.",

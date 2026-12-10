@@ -290,7 +290,17 @@ export default function BrandCenter() {
         {/* ── 01 Quick downloads ───────────────────────────────────────── */}
         <section id="quick" className="scroll-mt-32">
           <SectionHeading index="01" eyebrow="Quick downloads" title="Most requested" />
-          <div className="grid grid-cols-2 gap-4 sm:grid-cols-3 lg:grid-cols-6">
+          {/* Columns follow the number of cards, so hiding some never leaves gaps. */}
+          <div
+            className={cn(
+              "grid grid-cols-2 gap-4",
+              QUICK_DOWNLOADS.length >= 6
+                ? "sm:grid-cols-3 lg:grid-cols-6"
+                : QUICK_DOWNLOADS.length === 5
+                  ? "sm:grid-cols-3 lg:grid-cols-5"
+                  : "lg:grid-cols-4",
+            )}
+          >
             {QUICK_DOWNLOADS.map((item) => (
               <div key={item.title} className={cn(card, "flex flex-col p-3")}>
                 <AssetPreview
@@ -335,7 +345,7 @@ export default function BrandCenter() {
                 {/* Each image gets its own SVG / PNG / PDF buttons. */}
                 <div
                   className="grid gap-2"
-                  style={{ gridTemplateColumns: `repeat(${pair.panels.length}, minmax(0, 1fr))` }}
+                  style={{ gridTemplateColumns: `repeat(${Math.max(2, pair.panels.length)}, minmax(0, 1fr))` }}
                 >
                   {pair.panels.map((panel, i) => (
                     <div key={i}>
@@ -589,21 +599,14 @@ export default function BrandCenter() {
           <div className="grid gap-4 lg:grid-cols-3">
             <div className={cn(card, "p-4")}>
               <h3 className="text-sm font-medium text-gray-900">Lockup</h3>
-              <div className="mt-3 flex items-center gap-3">
-                <AssetPreview
-                  src={CO_BRANDING.sfjLogo}
-                  alt="SFJ Business Solutions logo"
-                  label="SFJ LOGO"
-                  className="h-14 flex-1 border-0 [&_img]:p-1"
-                />
-                <span aria-hidden="true" className="h-12 w-px bg-gray-300" />
-                <AssetPreview
-                  src={CO_BRANDING.lockup}
-                  alt="Partner logo placeholder"
-                  label="PARTNER LOGO"
-                  className="h-14 flex-1"
-                />
-              </div>
+              {/* The lockup image already holds the SFJ logo, divider and
+                  partner slot, so it is shown on its own. */}
+              <AssetPreview
+                src={CO_BRANDING.lockup}
+                alt="SFJ logo beside a partner logo, separated by a divider line"
+                label="SFJ LOGO  |  PARTNER LOGO"
+                className="mt-3 aspect-[4/1] w-full [&_img]:p-0"
+              />
               <p className="mt-3 text-[11px] text-gray-500">{CO_BRANDING.lockupRule}</p>
             </div>
 
