@@ -166,7 +166,7 @@ function ApplyModal({
 
   return createPortal(
     <div
-      className="fixed inset-0 z-[100] flex items-end justify-center sm:items-center mt-3.5"
+      className="fixed inset-0 z-[100] flex items-center justify-center p-4"
       role="dialog"
       aria-modal="true"
       aria-label={`Apply for ${title}`}
@@ -174,12 +174,12 @@ function ApplyModal({
     >
       {/* Backdrop */}
       <div
-        className="absolute inset-0 bg-[#16181D]/45 backdrop-blur-sm"
+        className="absolute inset-0 bg-[#16181D]/55 sm:bg-[#16181D]/45 sm:backdrop-blur-sm"
         onClick={() => status !== "submitting" && onClose()}
       />
 
       {/* Panel */}
-      <div className="relative z-10 flex w-[92vw] max-w-md max-h-[80vh] flex-col overflow-hidden rounded-2xl bg-white shadow-2xl sm:w-full">
+      <div className="relative z-10 flex w-full max-w-md max-h-[85dvh] flex-col overflow-hidden rounded-2xl bg-white shadow-2xl">
         {status === "success" ? (
           <SuccessPanel title={title} onClose={onClose} />
         ) : (
@@ -428,7 +428,7 @@ function ApplyModal({
 }
 
 const inputCls =
-  "w-full rounded-lg border border-[#E4E1D8] bg-white px-3 py-2 text-[14px] text-[#16181D] outline-none transition-colors placeholder:text-[#B7B5AD] focus:border-[#0F5E4A] focus:ring-2 focus:ring-[#0F5E4A]/15";
+  "w-full rounded-lg border border-[#E4E1D8] bg-white px-3 py-2 text-[16px] sm:text-[14px] text-[#16181D] outline-none transition-colors placeholder:text-[#B7B5AD] focus:border-[#0F5E4A] focus:ring-2 focus:ring-[#0F5E4A]/15";
 
 function Field({
   label,
