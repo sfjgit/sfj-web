@@ -662,7 +662,6 @@ export default async function RequirementDetailPage({
   const salary = formatSalary(r);
   const eyebrow =
     r.functionalArea ?? r.requirementCategory?.name ?? "Open role";
-  const applyHref = `/careers/${encodeURIComponent(r.reqCode)}/apply`;
   const paragraphs = (r.description ?? "").split(/\n{2,}/).filter(Boolean);
 
   return (
@@ -820,14 +819,19 @@ export default async function RequirementDetailPage({
       </div>
 
       {/* Mobile sticky apply bar */}
-      <div className="fixed inset-x-0 bottom-0 z-30 border-t border-[#E9E7E0] bg-[#FBFAF7]/95 p-4 backdrop-blur-md lg:hidden">
-        <Link
-          href={applyHref}
+      {/* Opens the same popup form as the desktop sidebar button — there is no
+          /careers/[reqCode]/apply route, so a link here 404s. */}
+      <div
+        className="fixed inset-x-0 bottom-0 z-30 border-t border-[#E9E7E0] bg-[#FBFAF7]/95 p-4 backdrop-blur-md lg:hidden"
+        style={{ fontFamily: "var(--font-body)" }}
+      >
+        <ApplyDialog
+          reqCode={r.reqCode}
+          requirementId={r.id}
+          title={r.title}
+          label="Apply for this role"
           className="flex w-full items-center justify-center rounded-xl bg-[#0F5E4A] px-4 py-3 text-[15px] font-semibold text-white outline-none transition-colors hover:bg-[#0B4838] focus-visible:ring-2 focus-visible:ring-[#0F5E4A]"
-          style={{ fontFamily: "var(--font-body)" }}
-        >
-          Apply for this role
-        </Link>
+        />
       </div>
     </div>
   );
